@@ -4,483 +4,622 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
 <meta name="theme-color" content="#1a0f2e">
-<title>طريق الحرير</title>
-<link rel="manifest" href="manifest.webmanifest">
+<title>طريق الحرير 3D</title>
 <link rel="icon" href="icon-192.png">
 <style>
-:root { --gold:#e8c96a; --gold2:#b8912a; --ink:#f4e8d0; --dim:#b8a888; --bg:#1a0f2e; --card:#2a1b3d; --card2:#3a2450; --red:#e05a5a; --green:#5ad08a; --blue:#5ab0e0; }
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html,body { height:100%; }
-body { font-family:'Segoe UI', Tahoma, Arial, sans-serif; background:var(--bg); color:var(--ink); overflow-x:hidden; }
-button { font-family:inherit; cursor:pointer; border:none; }
-.hidden { display:none !important; }
-.screen { min-height:100dvh; display:flex; flex-direction:column; }
-/* ---- start ---- */
-#scrStart { background:linear-gradient(180deg,#0d0820 0%,#1a0f2e 100%); align-items:center; justify-content:flex-end; position:relative; }
-#scrStart .hero { position:absolute; inset:0; background:url('title.webp') center/cover; opacity:.9; }
-#scrStart .fade { position:absolute; inset:0; background:linear-gradient(180deg,transparent 30%,var(--bg) 92%); }
-#scrStart .panel { position:relative; width:100%; padding:24px 20px calc(28px + env(safe-area-inset-bottom)); text-align:center; }
-.gtitle { font-size:44px; font-weight:900; color:var(--gold); text-shadow:0 2px 18px rgba(232,201,106,.4); letter-spacing:1px; }
-.gsub { color:var(--dim); margin:8px 0 22px; font-size:15px; }
-.btn { display:block; width:100%; max-width:340px; margin:10px auto; padding:15px; border-radius:14px; font-size:18px; font-weight:800; background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#241a10; box-shadow:0 4px 14px rgba(0,0,0,.35); }
-.btn.ghost { background:var(--card2); color:var(--ink); border:1px solid #4a3560; }
-.btn.small { width:auto; display:inline-block; padding:9px 16px; font-size:14px; margin:4px; }
-.btn.danger { background:linear-gradient(135deg,#e05a5a,#a03030); color:#fff; }
-/* ---- create ---- */
-#scrCreate { padding:22px 18px calc(24px + env(safe-area-inset-bottom)); }
-#scrCreate h2 { color:var(--gold); text-align:center; margin:14px 0 4px; font-size:26px; }
-#scrCreate .hint { text-align:center; color:var(--dim); font-size:13px; margin-bottom:16px; }
-.namein { width:100%; max-width:340px; display:block; margin:0 auto 18px; padding:14px; border-radius:12px; border:1px solid #4a3560; background:var(--card); color:var(--ink); font-size:18px; text-align:center; }
-.classes { display:flex; gap:10px; justify-content:center; }
-.cls { flex:1; max-width:120px; background:var(--card); border:2px solid #4a3560; border-radius:16px; padding:10px 6px; text-align:center; }
-.cls.sel { border-color:var(--gold); box-shadow:0 0 16px rgba(232,201,106,.35); }
-.cls img { width:100%; border-radius:12px; aspect-ratio:1; object-fit:cover; }
-.cls b { display:block; margin:8px 0 3px; font-size:15px; }
-.cls small { color:var(--dim); font-size:11px; line-height:1.5; display:block; }
-/* ---- game ---- */
-#hud { background:linear-gradient(180deg,#241539,#1a0f2e); padding:10px 12px; border-bottom:1px solid #3a2450; position:sticky; top:0; z-index:5; }
-.hudrow { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; }
-.hudrow .sp { flex:1; }
-.chip { background:var(--card2); border-radius:999px; padding:4px 10px; font-size:13px; }
-.bars { margin-top:8px; }
-.bar { height:10px; border-radius:6px; background:#120a20; overflow:hidden; margin-top:5px; position:relative; }
-.bar > i { display:block; height:100%; border-radius:6px; transition:width .3s; }
-.bar.hp > i { background:linear-gradient(90deg,#e05a5a,#ff8a6a); }
-.bar.xp > i { background:linear-gradient(90deg,#5ab0e0,#8ad0ff); }
-.bar span { position:absolute; inset:0; text-align:center; font-size:8px; line-height:10px; color:#fff; text-shadow:0 1px 2px #000; }
-/* map */
-#mapWrap { margin:12px; border-radius:16px; overflow:hidden; border:1px solid #3a2450; background:url('mapbg.webp') center/cover; position:relative; }
-#mapSvg { display:block; width:100%; }
-.townDot { cursor:pointer; }
-/* town */
-#townHead { text-align:center; padding:8px 0 2px; }
-#townHead b { font-size:22px; color:var(--gold); }
-#townHead small { display:block; color:var(--dim); font-size:12px; margin-top:2px; }
-#townBody { flex:1; padding:10px 12px 90px; }
-.tabbar { position:fixed; bottom:0; left:0; right:0; display:flex; background:#241539; border-top:1px solid #3a2450; padding:6px 4px calc(6px + env(safe-area-inset-bottom)); z-index:6; }
-.tabbar button { flex:1; background:none; color:var(--dim); font-size:12px; font-weight:700; padding:8px 2px; }
-.tabbar button.on { color:var(--gold); }
-.tabbar button i { display:block; font-size:20px; font-style:normal; margin-bottom:2px; }
-.good { display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid #3a2450; border-radius:14px; padding:10px 12px; margin-bottom:8px; }
-.good .gi { font-size:26px; }
-.good .gn { flex:1; }
-.good .gn b { display:block; font-size:15px; }
-.good .gn small { color:var(--dim); font-size:12px; }
-.good .pr { text-align:left; font-size:13px; color:var(--gold); font-weight:800; }
-.good .pr small { display:block; color:var(--dim); font-weight:400; font-size:11px; }
-.shopacts button { margin-top:4px; }
-.sect { color:var(--gold); font-weight:800; margin:14px 0 8px; font-size:16px; }
-.note { color:var(--dim); font-size:12px; text-align:center; margin:10px 0; }
-/* combat */
-#combat { position:fixed; inset:0; background:rgba(10,5,20,.97); z-index:20; display:flex; flex-direction:column; padding:16px 14px calc(16px + env(safe-area-inset-bottom)); }
-#combat .etitle { text-align:center; color:var(--red); font-size:20px; font-weight:900; }
-#combat .eicon { text-align:center; font-size:84px; margin:16px 0 4px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)); }
-.cbar { margin:8px 0; }
-#combatLog { flex:1; overflow-y:auto; background:var(--card); border-radius:12px; padding:10px; font-size:13px; line-height:1.8; margin:8px 0; }
-#combatLog .me { color:var(--green); }
-#combatLog .foe { color:var(--red); }
-#combatLog .sys { color:var(--dim); }
-.cbtns { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.cbtns .btn { margin:0; font-size:16px; padding:13px; }
-/* toast + modal */
-#toast { position:fixed; bottom:110px; left:50%; transform:translateX(-50%); background:#000d; color:#fff; padding:10px 18px; border-radius:999px; font-size:14px; z-index:60; opacity:0; transition:opacity .25s; pointer-events:none; max-width:88vw; text-align:center; }
-#toast.on { opacity:1; }
-#bigfx { position:fixed; inset:0; z-index:55; display:flex; align-items:center; justify-content:center; pointer-events:none; }
-#bigfx .card { background:linear-gradient(160deg,#2a1b3d,#1a0f2e); border:2px solid var(--gold); border-radius:20px; padding:26px 30px; text-align:center; box-shadow:0 0 60px rgba(232,201,106,.35); animation:pop .5s; }
-#bigfx .card b { font-size:26px; color:var(--gold); display:block; margin-bottom:6px; }
-#bigfx .card span { color:var(--ink); font-size:15px; }
-@keyframes pop { from { transform:scale(.6); opacity:0; } }
-#verStamp { position:fixed; bottom:2px; left:6px; font-size:10px; color:#ffffff30; z-index:70; }
-.qty { display:flex; gap:4px; }
+:root{--gold:#e8c96a;--gold2:#b8912a;--ink:#f4e8d0;--dim:#b8a888;--bg:#1a0f2e;--card:#2a1b3dee;--red:#e05a5a;--green:#5ad08a;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button{font-family:inherit;cursor:pointer;border:none}
+.hidden{display:none!important}
+#gl{position:fixed;inset:0}
+/* start / create */
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;z-index:30}
+#scrStart{background:linear-gradient(180deg,#0d0820,#1a0f2e);align-items:center;justify-content:flex-end}
+#scrStart .hero{position:absolute;inset:0;background:url('title.webp') center/cover;opacity:.85}
+#scrStart .fade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--bg) 92%)}
+#scrStart .panel{position:relative;width:100%;padding:24px 20px calc(28px + env(safe-area-inset-bottom));text-align:center}
+.gtitle{font-size:42px;font-weight:900;color:var(--gold);text-shadow:0 2px 18px rgba(232,201,106,.4)}
+.gsub{color:var(--dim);margin:8px 0 22px;font-size:15px}
+.btn{display:block;width:100%;max-width:340px;margin:10px auto;padding:15px;border-radius:14px;font-size:18px;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a10;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.btn.ghost{background:var(--card2,#3a2450);color:var(--ink);border:1px solid #4a3560}
+.btn.small{width:auto;display:inline-block;padding:9px 16px;font-size:14px;margin:4px}
+#scrCreate{background:linear-gradient(180deg,#0d0820,#1a0f2e);padding:22px 18px;overflow-y:auto}
+#scrCreate h2{color:var(--gold);text-align:center;margin:14px 0 4px;font-size:26px}
+#scrCreate .hint{text-align:center;color:var(--dim);font-size:13px;margin-bottom:16px}
+.namein{width:100%;max-width:340px;display:block;margin:0 auto 18px;padding:14px;border-radius:12px;border:1px solid #4a3560;background:var(--card);color:var(--ink);font-size:18px;text-align:center}
+.classes{display:flex;gap:10px;justify-content:center}
+.cls{flex:1;max-width:120px;background:var(--card);border:2px solid #4a3560;border-radius:16px;padding:10px 6px;text-align:center}
+.cls.sel{border-color:var(--gold);box-shadow:0 0 16px rgba(232,201,106,.35)}
+.cls img{width:100%;border-radius:12px;aspect-ratio:1;object-fit:cover}
+.cls b{display:block;margin:8px 0 3px;font-size:15px}
+.cls small{color:var(--dim);font-size:11px;line-height:1.5;display:block}
+/* HUD */
+#hud{position:fixed;top:0;left:0;right:0;padding:8px 10px;z-index:20;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start}
+#hudL{background:#0009;border-radius:12px;padding:8px 10px;min-width:170px}
+#hudName{font-size:13px;font-weight:800}
+.bar{height:9px;border-radius:5px;background:#0008;margin-top:4px;overflow:hidden;position:relative}
+.bar>i{display:block;height:100%;border-radius:5px;transition:width .2s}
+.bar.hp>i{background:linear-gradient(90deg,#e05a5a,#ff8a6a)}
+.bar.mp>i{background:linear-gradient(90deg,#5ab0e0,#8ad0ff)}
+.bar.xp>i{background:linear-gradient(90deg,#e8c96a,#fff0b0)}
+.bar span{position:absolute;inset:0;font-size:7px;text-align:center;line-height:9px;color:#fff;text-shadow:0 1px 2px #000}
+#hudChips{margin-top:5px;font-size:12px;color:var(--gold);font-weight:800}
+#minimap{width:110px;height:110px;border-radius:50%;border:2px solid #e8c96a66;background:#1a0f2ecc}
+#tframe{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:20;background:#0009;border-radius:10px;padding:6px 12px;text-align:center;display:none}
+#tframe b{color:var(--red);font-size:13px}
+#tframe .bar{width:130px}
+/* joystick + buttons */
+#joy{position:fixed;bottom:90px;left:18px;width:120px;height:120px;border-radius:50%;background:#ffffff12;border:2px solid #ffffff22;z-index:21;touch-action:none}
+#joyK{position:absolute;width:52px;height:52px;border-radius:50%;background:#e8c96a88;left:34px;top:34px}
+#hotbar{position:fixed;bottom:14px;right:10px;z-index:21;display:grid;grid-template-columns:repeat(2,64px);gap:8px}
+.hbtn{width:64px;height:64px;border-radius:14px;background:#000a;border:2px solid #e8c96a55;color:#fff;font-size:24px;position:relative;touch-action:none}
+.hbtn small{position:absolute;bottom:2px;left:0;right:0;font-size:9px;color:var(--gold)}
+.hbtn .cd{position:absolute;inset:0;background:#000c;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff}
+.hbtn .cd.hidden{display:none}
+#tlog{position:fixed;bottom:14px;left:10px;width:44%;max-height:110px;overflow-y:auto;z-index:19;font-size:11px;line-height:1.7;pointer-events:none;text-shadow:0 1px 2px #000}
+#tlog .me{color:var(--green)} #tlog .foe{color:var(--red)} #tlog .sys{color:var(--dim)} #tlog .gold{color:var(--gold)}
+#actBtn{position:fixed;bottom:96px;right:20px;z-index:21;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a10;font-weight:800;font-size:15px;display:none}
+.dmg{position:fixed;z-index:18;font-weight:900;font-size:16px;pointer-events:none;text-shadow:0 1px 3px #000;transition:transform .8s ease-out,opacity .8s}
+/* town panel */
+#town{position:fixed;inset:0;z-index:25;background:linear-gradient(180deg,#0d0820ee,#1a0f2eee);display:flex;flex-direction:column;padding:14px 12px calc(12px + env(safe-area-inset-bottom))}
+#townHead{text-align:center;padding:4px 0 8px}
+#townHead b{font-size:24px;color:var(--gold)}
+#townBody{flex:1;overflow-y:auto}
+.townTabs{display:flex;gap:6px;margin-bottom:10px}
+.townTabs button{flex:1;background:var(--card);border:1px solid #4a3560;color:var(--dim);border-radius:10px;padding:9px 2px;font-size:13px;font-weight:700}
+.townTabs button.on{color:var(--gold);border-color:var(--gold)}
+.good{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid #3a2450;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.good .gi{font-size:24px}.good .gn{flex:1}.good .gn b{display:block;font-size:15px}.good .gn small{color:var(--dim);font-size:12px}
+.good .pr{text-align:left;font-size:13px;color:var(--gold);font-weight:800}.good .pr small{display:block;color:var(--dim);font-weight:400;font-size:11px}
+.note{color:var(--dim);font-size:12px;text-align:center;margin:10px 0}
+.sect{color:var(--gold);font-weight:800;margin:8px 0}
+#toast{position:fixed;bottom:170px;left:50%;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:88vw;text-align:center}
+#toast.on{opacity:1}
+#verStamp{position:fixed;bottom:2px;left:6px;font-size:10px;color:#ffffff30;z-index:70}
 </style>
 </head>
 <body>
-
+<canvas id="gl"></canvas>
+<div id="hud" class="hidden">
+  <div id="hudL">
+    <div id="hudName">-</div>
+    <div class="bar hp"><i id="hpBar"></i><span id="hpTxt"></span></div>
+    <div class="bar mp"><i id="mpBar"></i><span id="mpTxt"></span></div>
+    <div class="bar xp"><i id="xpBar"></i><span id="xpTxt"></span></div>
+    <div id="hudChips">🪙 <b id="hudCoins">0</b> · 📅 <b id="hudDay">1</b> · LV.<b id="hudLvl">1</b></div>
+  </div>
+  <canvas id="minimap" width="110" height="110"></canvas>
+</div>
+<div id="tframe"><b id="tfName"></b><div class="bar hp"><i id="tfBar"></i></div></div>
+<div id="joy" class="hidden"><div id="joyK"></div></div>
+<div id="hotbar" class="hidden">
+  <button class="hbtn" id="bAtk">⚔️<small>هجوم</small><div class="cd hidden"></div></button>
+  <button class="hbtn" id="bSk1">✨<small></small><div class="cd hidden"></div></button>
+  <button class="hbtn" id="bSk2">💥<small></small><div class="cd hidden"></div></button>
+  <button class="hbtn" id="bPot">🧪<small id="potN">0</small><div class="cd hidden"></div></button>
+</div>
+<div id="tlog"></div>
+<button id="actBtn"></button>
+<div id="town" class="hidden">
+  <div id="townHead"><b id="townName"></b></div>
+  <div class="townTabs" id="townTabs">
+    <button data-t="market" class="on">⚖️ السوق</button><button data-t="inn">🛏️ النُّزُل</button><button data-t="smith">⚒️ الحدّاد</button><button data-t="bag">🎒 الحقيبة</button>
+  </div>
+  <div id="townBody"></div>
+  <button class="btn ghost" id="townClose">خروج للطريق 🐪</button>
+</div>
 <div id="scrStart" class="screen">
   <div class="hero"></div><div class="fade"></div>
   <div class="panel">
     <div class="gtitle">طريق الحرير</div>
-    <div class="gsub">رحلة التجارة والمغامرة من شيآن إلى بغداد</div>
+    <div class="gsub">مغامرة 3D على طريق الحرير — من شيآن إلى بغداد</div>
     <button class="btn" id="btnContinue">متابعة الرحلة</button>
     <button class="btn ghost" id="btnNew">رحلة جديدة</button>
   </div>
 </div>
-
 <div id="scrCreate" class="screen hidden">
-  <h2>أنشئ تاجرك</h2>
-  <div class="hint">اختر اسماً وطبقة شخصيتك — لكل طبقة ميزة في الطريق</div>
+  <h2>أنشئ بطلك</h2>
+  <div class="hint">اختر اسماً وطبقة — لكل طبقة مهارتان مختلفتان</div>
   <input class="namein" id="inName" maxlength="16" placeholder="اسمك في الرحلة">
   <div class="classes" id="clsRow"></div>
-  <div style="height:18px"></div>
+  <div style="height:14px"></div>
   <button class="btn" id="btnStart">ابدأ الرحلة 🐪</button>
   <button class="btn ghost" id="btnBack">رجوع</button>
 </div>
-
-<div id="scrGame" class="screen hidden">
-  <div id="hud">
-    <div class="hudrow">
-      <span id="hudName">-</span><span class="chip" id="hudLvl">LV.1</span><span class="sp"></span>
-      <span class="chip">🪙 <b id="hudCoins">0</b></span><span class="chip">📅 <b id="hudDay">1</b></span>
-    </div>
-    <div class="bars">
-      <div class="bar hp"><i id="hpBar"></i><span id="hpTxt"></span></div>
-      <div class="bar xp"><i id="xpBar"></i><span id="xpTxt"></span></div>
-    </div>
-  </div>
-  <div id="mapWrap"><svg id="mapSvg" viewBox="0 0 100 46" preserveAspectRatio="none"></svg></div>
-  <div id="townHead"><b id="townName"></b><small id="townSub"></small></div>
-  <div id="townBody"></div>
-  <div class="tabbar" id="tabbar">
-    <button data-t="market"><i>⚖️</i>السوق</button>
-    <button data-t="inn"><i>🛏️</i>النُّزُل</button>
-    <button data-t="smith"><i>⚒️</i>الحدّاد</button>
-    <button data-t="bag"><i>🎒</i>الحقيبة</button>
-    <button data-t="travel"><i>🐪</i>السفر</button>
-  </div>
-</div>
-
-<div id="combat" class="hidden">
-  <div class="etitle" id="cbName"></div>
-  <div class="eicon" id="cbIcon"></div>
-  <div class="cbar"><small id="cbFoeTxt"></small><div class="bar hp"><i id="cbFoeBar"></i></div></div>
-  <div class="cbar"><small id="cbMeTxt"></small><div class="bar hp"><i id="cbMeBar"></i></div></div>
-  <div id="combatLog"></div>
-  <div class="cbtns">
-    <button class="btn" id="cbAtk">⚔️ هجوم</button>
-    <button class="btn" id="cbSkill">✨ مهارة</button>
-    <button class="btn ghost" id="cbPot">🧪 جرعة (<span id="cbPotN">0</span>)</button>
-    <button class="btn danger" id="cbFlee">🏃 هروب</button>
-  </div>
-</div>
-
 <div id="toast"></div>
-<div id="bigfx" class="hidden"><div class="card"><b id="fxT"></b><span id="fxS"></span></div></div>
 <div id="verStamp"></div>
-
+<script src="three.min.js"></script>
 <script>
-const APP_VERSION = 'v0.1.1';
-try { document.getElementById('verStamp').textContent = 'طريق الحرير ' + APP_VERSION + ' 🐪'; } catch (e) {}
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2200); }
-function bigfx(t, s, ms) { $('fxT').textContent = t; $('fxS').textContent = s || ''; $('bigfx').classList.remove('hidden'); clearTimeout($('bigfx')._t); $('bigfx')._t = setTimeout(() => $('bigfx').classList.add('hidden'), ms || 2400); }
-
+const APP_VERSION='v0.2.0';
+document.getElementById('verStamp').textContent='طريق الحرير '+APP_VERSION+' 🐪';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2000);}
 // ---------- data ----------
-const CLASSES = [
-  { id: 'trader', name: 'تاجر', icon: 'cls-trader.webp', desc: 'أسعار أفضل في كل سوق (خصم 15%)', skill: 'رشوة', skillDesc: 'ادفع 🪙 لإنهاء القتال فوراً' },
-  { id: 'warrior', name: 'محارب', icon: 'cls-warrior.webp', desc: 'صحة وهجوم أعلى (+40%)', skill: 'ضربة قاضية', skillDesc: 'ضربة مضاعفة كل 3 جولات' },
-  { id: 'hunter', name: 'صياد', icon: 'cls-hunter.webp', desc: 'غنائم وذهب أكثر من المعارك', skill: 'سهم قاتل', skillDesc: 'سهم يسمّم العدو 3 جولات' },
+const CLASSES=[
+ {id:'trader',name:'تاجر',icon:'cls-trader.webp',desc:'أسعار أفضل 15% + رشوة اللصوص',s1:'عملة حادة',s2:'رشوة',col:0xd9a441},
+ {id:'warrior',name:'محارب',icon:'cls-warrior.webp',desc:'صحة وهجوم أعلى 30%',s1:'ضربة قاضية',s2:'زلزال',col:0xb03a3a},
+ {id:'hunter',name:'صياد',icon:'cls-hunter.webp',desc:'غنائم وخبرة أكثر + سرعة',s1:'سهم قاتل',s2:'ومضة',col:0x3a7a4a},
 ];
-const GOODS = [
-  { id: 'silk', name: 'حرير', icon: '🧵', base: 120 },
-  { id: 'spice', name: 'توابل', icon: '🌶️', base: 60 },
-  { id: 'china', name: 'خزف', icon: '🏺', base: 90 },
-  { id: 'carpet', name: 'سجاد', icon: '🟥', base: 150 },
-  { id: 'tea', name: 'شاي', icon: '🍵', base: 40 },
-  { id: 'incense', name: 'بخور', icon: '🪔', base: 70 },
-  { id: 'jade', name: 'يشم', icon: '💚', base: 220 },
-  { id: 'gold', name: 'سبائك', icon: '🪙', base: 300 },
-];
-const TOWNS = [
-  { id: 0, name: 'شيآن', sub: 'بداية الطريق — عاصمة الصين القديمة', x: 8 },
-  { id: 1, name: 'دونهوانغ', sub: 'واحة قبل الصحراء الكبرى', x: 22 },
-  { id: 2, name: 'كاشغر', sub: 'بوابة الجبال الغربية', x: 38 },
-  { id: 3, name: 'سمرقند', sub: 'جوهرة طريق الحرير', x: 55 },
-  { id: 4, name: 'بخارى', sub: 'مدينة العلم والتجارة', x: 70 },
-  { id: 5, name: 'بغداد', sub: 'نهاية الطريق — دار السلام', x: 90 },
-];
-// price modifiers per town index per good (cheap at origin, pricey far away)
-const PRICE_MOD = {
-  silk:   [0.6, 0.8, 1.1, 1.4, 1.7, 2.1],
-  spice:  [2.0, 1.6, 1.2, 0.9, 0.8, 0.7],
-  china:  [0.7, 0.9, 1.2, 1.5, 1.8, 2.2],
-  carpet: [2.2, 1.9, 1.5, 1.1, 0.8, 0.9],
-  tea:    [0.5, 0.8, 1.2, 1.6, 2.0, 2.4],
-  incense:[2.3, 2.0, 1.6, 1.2, 0.9, 0.6],
-  jade:   [1.8, 1.4, 0.9, 1.0, 1.3, 1.7],
-  gold:   [1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
-};
-const ENEMIES = [
-  { name: 'ذئب الصحراء', icon: '🐺', hp: 0.7, atk: 0.7, xp: 10, gold: [5, 15] },
-  { name: 'لص الطريق', icon: '🗡️', hp: 1.0, atk: 1.0, xp: 18, gold: [12, 35] },
-  { name: 'زعيم اللصوص', icon: '👺', hp: 1.6, atk: 1.3, xp: 35, gold: [40, 90] },
-];
-const WEAPONS = [
-  { name: 'خنجر', atk: 2, cost: 0 },
-  { name: 'سيف قصير', atk: 5, cost: 150 },
-  { name: 'سيف دمشقي', atk: 9, cost: 400 },
-  { name: 'سيف القائد', atk: 14, cost: 900 },
-];
-const ARMORS = [
-  { name: 'ثوب سفر', def: 0, cost: 0 },
-  { name: 'درع جلدي', def: 2, cost: 120 },
-  { name: 'درع سلسلة', def: 4, cost: 350 },
-  { name: 'درع ملكي', def: 7, cost: 800 },
-];
-const SAVE_KEY = 'th_save_v1';
-
+const GOODS=[
+ {id:'silk',name:'حرير',icon:'🧵',base:120},{id:'spice',name:'توابل',icon:'🌶️',base:60},
+ {id:'china',name:'خزف',icon:'🏺',base:90},{id:'carpet',name:'سجاد',icon:'🟥',base:150},
+ {id:'tea',name:'شاي',icon:'🍵',base:40},{id:'incense',name:'بخور',icon:'🪔',base:70},
+ {id:'jade',name:'يشم',icon:'💚',base:220},{id:'gold',name:'سبائك',icon:'🪙',base:300}];
+const TOWNS=[
+ {id:0,name:'شيآن',x:-160,z:20},{id:1,name:'دونهوانغ',x:-95,z:-30},{id:2,name:'كاشغر',x:-30,z:30},
+ {id:3,name:'سمرقند',x:35,z:-20},{id:4,name:'بخارى',x:100,z:25},{id:5,name:'بغداد',x:165,z:-15}];
+const PRICE_MOD={silk:[.6,.8,1.1,1.4,1.7,2.1],spice:[2,1.6,1.2,.9,.8,.7],china:[.7,.9,1.2,1.5,1.8,2.2],carpet:[2.2,1.9,1.5,1.1,.8,.9],tea:[.5,.8,1.2,1.6,2,2.4],incense:[2.3,2,1.6,1.2,.9,.6],jade:[1.8,1.4,.9,1,1.3,1.7],gold:[1,1,1,1,1,1]};
+const MOB_TYPES=[
+ {id:'wolf',name:'ذئب الصحراء',hp:.7,atk:.7,spd:7,xp:10,gold:[5,15],col:0x6a5a4a,aggro:14},
+ {id:'bandit',name:'لص الطريق',hp:1,atk:1,spd:6,xp:18,gold:[12,35],col:0x3a2a4a,aggro:16},
+ {id:'spirit',name:'روح الرمال',hp:1.4,atk:1.3,spd:5,xp:32,gold:[30,70],col:0x8a7a2a,aggro:18}];
+const WEAPONS=[{name:'خنجر',atk:2,cost:0},{name:'سيف قصير',atk:5,cost:150},{name:'سيف دمشقي',atk:9,cost:400},{name:'سيف القائد',atk:14,cost:900}];
+const ARMORS=[{name:'ثوب سفر',def:0,cost:0},{name:'درع جلدي',def:2,cost:120},{name:'درع سلسلة',def:4,cost:350},{name:'درع ملكي',def:7,cost:800}];
+const SAVE_KEY='th3d_save_v1';
 // ---------- state ----------
-let P = null; // player
-function newPlayer(name, cls) {
-  return { name, cls, lvl: 1, xp: 0, hp: 40, maxhp: 40, coins: 100, potions: 2, weapon: 0, armor: 0, inv: {}, town: 0, day: 1, kills: 0 };
+let P=null;
+function newPlayer(name,cls){return{name,cls,lvl:1,xp:0,hp:50,maxhp:50,mp:30,maxmp:30,coins:100,potions:2,weapon:0,armor:0,inv:{},town:0,day:1,kills:0,x:TOWNS[0].x,z:TOWNS[0].z+6};}
+function xpNeed(){return 50+(P.lvl-1)*70;}
+function atkVal(){let a=8+(P.lvl-1)*3+WEAPONS[P.weapon].atk;if(P.cls==='warrior')a=Math.round(a*1.3);return a;}
+function defVal(){return ARMORS[P.armor].def;}
+function save(){try{if(P)P.x=player.position.x,P.z=player.position.z,localStorage.setItem(SAVE_KEY,JSON.stringify(P));}catch(e){}}
+function loadSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null');}catch(e){return null;}}
+function priceOf(g,t){const wob=1+Math.sin((P.day+3)*(g.base+t*13))*0.15;return Math.max(2,Math.round(g.base*PRICE_MOD[g.id][t]*wob));}
+function buyPrice(g){return Math.round(priceOf(g,P.town)*(P.cls==='trader'?0.85:1));}
+function sellPrice(g){return Math.round(priceOf(g,P.town)*0.8*(P.cls==='trader'?1.1:1));}
+// ---------- three setup ----------
+let scene,camera,renderer,player,playerG,clock;
+let camYaw=0,camDist=9,camH=5;
+const mobs=[];const palms=[];const rocks=[];
+function terrainH(x,z){return Math.sin(x*0.045)*2.2+Math.cos(z*0.05)*2.0+Math.sin((x+z)*0.02)*3.0+Math.cos((x-z)*0.033)*1.4;}
+function initGL(){
+ scene=new THREE.Scene();
+ const skyC=0x2a1a44;
+ scene.background=new THREE.Color(skyC);
+ scene.fog=new THREE.Fog(skyC,40,140);
+ camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,300);
+ renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.setSize(innerWidth,innerHeight);
+ const hemi=new THREE.HemisphereLight(0x8a7ab8,0x3a2a1a,1.0);scene.add(hemi);
+ const sun=new THREE.DirectionalLight(0xffe8c0,1.2);sun.position.set(40,60,20);scene.add(sun);
+ // terrain
+ const tg=new THREE.PlaneGeometry(460,460,92,92);tg.rotateX(-Math.PI/2);
+ const pos=tg.attributes.position;
+ const cols=[];const c1=new THREE.Color(0xc8a86a),c2=new THREE.Color(0xa8844e),tmp=new THREE.Color();
+ for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);const h=terrainH(x,z);pos.setY(i,h);
+  const t=Math.min(1,Math.max(0,(h+4)/9));tmp.copy(c2).lerp(c1,t);cols.push(tmp.r,tmp.g,tmp.b);}
+ tg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));tg.computeVertexNormals();
+ scene.add(new THREE.Mesh(tg,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true})));
+ // moon
+ const moon=new THREE.Mesh(new THREE.SphereGeometry(6,12,12),new THREE.MeshBasicMaterial({color:0xfff2cc}));
+ moon.position.set(90,80,-120);scene.add(moon);
+ // stars
+ const sg=new THREE.BufferGeometry();const sp=[];
+ for(let i=0;i<300;i++){const a=Math.random()*6.283,r=120+Math.random()*120;sp.push(Math.cos(a)*r,60+Math.random()*80,Math.sin(a)*r);}
+ sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+ scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xfff8e0,size:0.7})));
+ // palms
+ const trunkG=new THREE.CylinderGeometry(0.25,0.4,4,5);const frondG=new THREE.ConeGeometry(2.2,1.6,6);
+ const trunkM=new THREE.MeshLambertMaterial({color:0x6a4a2a,flatShading:true});
+ const frondM=new THREE.MeshLambertMaterial({color:0x3a6a3a,flatShading:true});
+ for(let i=0;i<70;i++){const x=(Math.random()-0.5)*420,z=(Math.random()-0.5)*420;
+  if(nearTown(x,z,16))continue;const y=terrainH(x,z);
+  const tr=new THREE.Mesh(trunkG,trunkM);tr.position.set(x,y+2,z);
+  const fr=new THREE.Mesh(frondG,frondM);fr.position.set(x,y+4.6,z);fr.rotation.y=Math.random()*3;
+  scene.add(tr,fr);palms.push(tr,fr);}
+ // rocks
+ const rockM=new THREE.MeshLambertMaterial({color:0x8a7a6a,flatShading:true});
+ for(let i=0;i<50;i++){const x=(Math.random()-0.5)*420,z=(Math.random()-0.5)*420;
+  if(nearTown(x,z,16))continue;const r=new THREE.Mesh(new THREE.DodecahedronGeometry(0.5+Math.random()*1.5,0),rockM);
+  r.position.set(x,terrainH(x,z)+0.4,z);r.rotation.set(Math.random(),Math.random(),Math.random());scene.add(r);rocks.push(r);}
+ TOWNS.forEach(buildTown);
+ spawnMobs();
+ clock=new THREE.Clock();
+ animate();
 }
-function xpNeed() { return 40 + (P.lvl - 1) * 60; }
-function atkVal() { let a = 5 + (P.lvl - 1) * 2 + WEAPONS[P.weapon].atk; if (P.cls === 'warrior') a = Math.round(a * 1.4); return a; }
-function defVal() { return ARMORS[P.armor].def; }
-function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(P)); } catch (e) {} }
-function load() { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { return null; } }
-
-// ---------- screens ----------
-function show(id) { ['scrStart', 'scrCreate', 'scrGame'].forEach(s => $(s).classList.toggle('hidden', s !== id)); }
-
-// ---------- create ----------
-let selCls = 'trader';
-function renderClasses() {
-  $('clsRow').innerHTML = CLASSES.map(c => `<div class="cls${c.id === selCls ? ' sel' : ''}" data-c="${c.id}">
-    <img src="${c.icon}" alt=""><b>${c.name}</b><small>${c.desc}</small></div>`).join('');
-  $('clsRow').querySelectorAll('.cls').forEach(el => el.addEventListener('click', () => { selCls = el.dataset.c; renderClasses(); }));
+function nearTown(x,z,r){return TOWNS.some(t=>Math.hypot(t.x-x,t.z-z)<r);}
+function buildTown(t){
+ const g=new THREE.Group();const wallM=new THREE.MeshLambertMaterial({color:0xc8b088,flatShading:true});
+ const roofM=new THREE.MeshLambertMaterial({color:0xa8603a,flatShading:true});
+ for(let i=0;i<6;i++){const a=i/6*6.283+0.5,r=6+Math.random()*3;
+  const bx=t.x+Math.cos(a)*r,bz=t.z+Math.sin(a)*r,by=terrainH(bx,bz);
+  const h=2.5+Math.random()*2;const b=new THREE.Mesh(new THREE.BoxGeometry(2.5,h,2.5),wallM);
+  b.position.set(bx,by+h/2,bz);const dome=new THREE.Mesh(new THREE.SphereGeometry(1.6,8,6,0,6.283,0,1.57),roofM);
+  dome.position.set(bx,by+h,bz);g.add(b,dome);}
+ // gate pillars toward road center
+ const ga=Math.atan2(-t.z,-t.x);
+ const gx=t.x+Math.cos(ga)*10,gz=t.z+Math.sin(ga)*10,gy=terrainH(gx,gz);
+ const p1=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.6,5,6),wallM);p1.position.set(gx-2,gy+2.5,gz);
+ const p2=p1.clone();p2.position.set(gx+2,gy+2.5,gz);
+ const beam=new THREE.Mesh(new THREE.BoxGeometry(5.4,0.8,1),roofM);beam.position.set(gx,gy+5.2,gz);
+ g.add(p1,p2,beam);
+ // flag
+ const flag=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1),new THREE.MeshBasicMaterial({color:0xe8c96a,side:THREE.DoubleSide}));
+ flag.position.set(gx,gy+6.4,gz);g.add(flag);
+ g.userData.townId=t.id;scene.add(g);t.group=g;
 }
-
-// ---------- hud / map ----------
-function renderHud() {
-  $('hudName').textContent = P.name + ' · ' + CLASSES.find(c => c.id === P.cls).name;
-  $('hudLvl').textContent = 'LV.' + P.lvl;
-  $('hudCoins').textContent = P.coins;
-  $('hudDay').textContent = P.day;
-  $('hpBar').style.width = Math.max(0, P.hp / P.maxhp * 100) + '%';
-  $('hpTxt').textContent = Math.max(0, P.hp) + '/' + P.maxhp;
-  $('xpBar').style.width = Math.min(100, P.xp / xpNeed() * 100) + '%';
-  $('xpTxt').textContent = 'XP ' + P.xp + '/' + xpNeed();
+// ---------- player & mobs ----------
+function buildPlayer(cls){
+ const col=CLASSES.find(c=>c.id===cls).col;
+ const g=new THREE.Group();
+ const robeM=new THREE.MeshLambertMaterial({color:col,flatShading:true});
+ const skinM=new THREE.MeshLambertMaterial({color:0xd9a980,flatShading:true});
+ const robe=new THREE.Mesh(new THREE.ConeGeometry(0.55,1.6,7),robeM);robe.position.y=0.8;
+ const head=new THREE.Mesh(new THREE.SphereGeometry(0.32,8,7),skinM);head.position.y=1.85;
+ const turban=new THREE.Mesh(new THREE.SphereGeometry(0.36,8,6,0,6.283,0,1.9),robeM);turban.position.y=1.95;
+ const armL=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.09,0.8,5),robeM);armL.position.set(-0.55,1.2,0);armL.rotation.z=0.4;
+ const armR=armL.clone();armR.position.x=0.55;armR.rotation.z=-0.4;
+ const sword=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.1,0.08),new THREE.MeshLambertMaterial({color:0xc0c8d0}));
+ sword.position.set(0.75,1.3,0);sword.rotation.z=-0.5;
+ g.add(robe,head,turban,armL,armR,sword);
+ g.userData={armL,armR,sword,robe};
+ scene.add(g);return g;
 }
-function renderMap() {
-  const svg = $('mapSvg');
-  let h = '<path d="M' + TOWNS.map(t => t.x + ',' + (23 + Math.sin(t.x / 7) * 6)).join(' L') + '" stroke="#e8c96a88" stroke-width="0.8" fill="none" stroke-dasharray="2,1.5"/>';
-  TOWNS.forEach(t => {
-    const y = 23 + Math.sin(t.x / 7) * 6, here = t.id === P.town;
-    h += `<g class="townDot" data-t="${t.id}">
-      <circle cx="${t.x}" cy="${y}" r="${here ? 3.4 : 2.2}" fill="${here ? '#e8c96a' : '#7a5f9a'}" stroke="#1a0f2e" stroke-width="0.5"/>
-      ${here ? `<circle cx="${t.x}" cy="${y}" r="4.6" fill="none" stroke="#e8c96a" stroke-width="0.5"><animate attributeName="r" values="3.8;5.4;3.8" dur="1.6s" repeatCount="indefinite"/></circle>` : ''}
-      <text x="${t.x}" y="${y - 5.5}" font-size="3.4" fill="${here ? '#e8c96a' : '#b8a888'}" text-anchor="middle" font-weight="700">${t.name}</text>
-      ${here ? `<text x="${t.x}" y="${y + 7}" font-size="4" text-anchor="middle">🐪</text>` : ''}
-    </g>`;
-  });
-  svg.innerHTML = h;
-  svg.querySelectorAll('.townDot').forEach(el => el.addEventListener('click', () => { selTab('travel'); }));
+function buildMobMesh(t){
+ const g=new THREE.Group();const m=new THREE.MeshLambertMaterial({color:t.col,flatShading:true});
+ if(t.id==='wolf'){
+  const body=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.6,0.5),m);body.position.y=0.55;
+  const head=new THREE.Mesh(new THREE.BoxGeometry(0.45,0.4,0.4),m);head.position.set(0.75,0.75,0);
+  const tail=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.03,0.7,4),m);tail.position.set(-0.75,0.75,0);tail.rotation.z=1;
+  for(let i=0;i<4;i++){const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.06,0.55,4),m);
+   leg.position.set(i<2?0.4:-0.4,0.27,i%2?0.18:-0.18);g.add(leg);}
+  g.add(body,head,tail);
+ }else if(t.id==='bandit'){
+  const robe=new THREE.Mesh(new THREE.ConeGeometry(0.5,1.5,6),m);robe.position.y=0.75;
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.28,7,6),m);head.position.y=1.7;
+  const sword=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.9,0.08),new THREE.MeshLambertMaterial({color:0x909090}));
+  sword.position.set(0.6,1.1,0);sword.rotation.z=-0.5;
+  g.add(robe,head,sword);
+ }else{
+  const body=new THREE.Mesh(new THREE.ConeGeometry(0.55,1.8,6),new THREE.MeshLambertMaterial({color:t.col,flatShading:true,transparent:true,opacity:0.85}));
+  body.position.y=1.1;const eye=new THREE.Mesh(new THREE.SphereGeometry(0.12,6,5),new THREE.MeshBasicMaterial({color:0xffe060}));
+  eye.position.set(0,1.6,0.35);g.add(body,eye);g.userData.spin=body;
+ }
+ scene.add(g);return g;
 }
-function priceOf(g, tIdx) {
-  if (tIdx == null) tIdx = P.town;
-  const mod = PRICE_MOD[g.id][tIdx];
-  const wob = 1 + (Math.sin((P.day + 3) * (g.base + tIdx * 13)) * 0.15);
-  return Math.max(2, Math.round(g.base * mod * wob));
+function spawnMobs(){
+ for(let i=0;i<26;i++)spawnMob(i*0.7);
 }
-function buyPrice(g) { return Math.round(priceOf(g) * (P.cls === 'trader' ? 0.85 : 1)); }
-function sellPrice(g) { return Math.round(priceOf(g) * 0.8 * (P.cls === 'trader' ? 1.1 : 1)); }
-
-// ---------- town tabs ----------
-let curTab = 'market';
-function selTab(t) { curTab = t; document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); renderTown(); }
-function renderTown() {
-  const t = TOWNS[P.town];
-  $('townName').textContent = t.name;
-  $('townSub').textContent = t.sub;
-  renderHud(); renderMap();
-  const B = $('townBody');
-  if (curTab === 'market') {
-    B.innerHTML = '<div class="sect">⚖️ سوق ' + t.name + '</div>' + GOODS.map(g => {
-      const owned = P.inv[g.id] || 0;
-      return `<div class="good"><div class="gi">${g.icon}</div>
-        <div class="gn"><b>${g.name}</b><small>معك: ${owned}</small></div>
-        <div class="pr">شراء 🪙${buyPrice(g)}<small>بيع 🪙${sellPrice(g)}</small></div>
-        <div class="shopacts"><button class="btn small" data-b="${g.id}">شراء</button><button class="btn small ghost" data-s="${g.id}">بيع</button></div></div>`;
-    }).join('') + '<div class="note">الأسعار تتغير كل يوم ومن مدينة لمدينة — اشترِ الرخيص وبِع الغالي</div>';
-    B.querySelectorAll('[data-b]').forEach(b => b.addEventListener('click', () => buyGood(b.dataset.b)));
-    B.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => sellGood(b.dataset.s)));
-  } else if (curTab === 'inn') {
-    const cost = 10 + P.lvl * 5;
-    B.innerHTML = `<div class="sect">🛏️ النُّزُل</div>
-      <div class="good"><div class="gi">🛏️</div><div class="gn"><b>استراحة كاملة</b><small>استعد كل صحتك وتقدّم يوم</small></div><div class="pr">🪙${cost}</div><div class="shopacts"><button class="btn small" id="restBtn">استراحة</button></div></div>
-      <div class="good"><div class="gi">🧪</div><div class="gn"><b>جرعة شفاء</b><small>تشفي 40% من صحتك في القتال</small></div><div class="pr">🪙30</div><div class="shopacts"><button class="btn small" id="potBtn">شراء</button></div></div>`;
-    $('restBtn').addEventListener('click', () => { if (P.coins < cost) return toast('ماعندكش كوينز كفاية 🪙'); P.coins -= cost; P.hp = P.maxhp; P.day++; save(); renderTown(); toast('نمت مرتاح واستعدت صحتك 😴'); });
-    $('potBtn').addEventListener('click', () => { if (P.coins < 30) return toast('ماعندكش كوينز كفاية 🪙'); P.coins -= 30; P.potions++; save(); renderTown(); toast('اشتريت جرعة 🧪'); });
-  } else if (curTab === 'smith') {
-    const nw = WEAPONS[P.weapon + 1], na = ARMORS[P.armor + 1];
-    B.innerHTML = `<div class="sect">⚒️ الحدّاد</div>
-      <div class="good"><div class="gi">🗡️</div><div class="gn"><b>سلاحك: ${WEAPONS[P.weapon].name}</b><small>هجوم +${WEAPONS[P.weapon].atk}</small></div>${nw ? `<div class="pr">${nw.name} +${nw.atk}<small>🪙${nw.cost}</small></div><div class="shopacts"><button class="btn small" id="upW">ترقية</button></div>` : '<div class="pr">أقصى ترقية 👑</div>'}</div>
-      <div class="good"><div class="gi">🛡️</div><div class="gn"><b>درعك: ${ARMORS[P.armor].name}</b><small>دفاع +${ARMORS[P.armor].def}</small></div>${na ? `<div class="pr">${na.name} +${na.def}<small>🪙${na.cost}</small></div><div class="shopacts"><button class="btn small" id="upA">ترقية</button></div>` : '<div class="pr">أقصى ترقية 👑</div>'}</div>`;
-    if (nw) $('upW').addEventListener('click', () => { if (P.coins < nw.cost) return toast('ماعندكش كوينز كفاية 🪙'); P.coins -= nw.cost; P.weapon++; save(); renderTown(); toast('سلاح جديد: ' + WEAPONS[P.weapon].name + ' 🗡️'); });
-    if (na) $('upA').addEventListener('click', () => { if (P.coins < na.cost) return toast('ماعندكش كوينز كفاية 🪙'); P.coins -= na.cost; P.armor++; save(); renderTown(); toast('درع جديد: ' + ARMORS[P.armor].name + ' 🛡️'); });
-  } else if (curTab === 'bag') {
-    const items = GOODS.filter(g => (P.inv[g.id] || 0) > 0);
-    B.innerHTML = `<div class="sect">🎒 حقيبتك</div>
-      <div class="good"><div class="gi">🧪</div><div class="gn"><b>جرعات الشفاء</b></div><div class="pr">x${P.potions}</div></div>
-      ${items.length ? items.map(g => `<div class="good"><div class="gi">${g.icon}</div><div class="gn"><b>${g.name}</b></div><div class="pr">x${P.inv[g.id]}<small>يُباع هنا 🪙${sellPrice(g)}</small></div></div>`).join('') : '<div class="note">حقيبتك فاضية — اشترِ بضاعة من السوق وبِعها في مدينة تانية 🐪</div>'}`;
-  } else if (curTab === 'travel') {
-    const opts = [P.town - 1, P.town + 1].filter(i => i >= 0 && i < TOWNS.length);
-    B.innerHTML = `<div class="sect">🐪 السفر</div>
-      ${opts.map(i => `<div class="good"><div class="gi">${i > P.town ? '⬅️' : '➡️'}</div><div class="gn"><b>${TOWNS[i].name}</b><small>${TOWNS[i].sub}</small></div><div class="shopacts"><button class="btn small" data-go="${i}">سافر</button></div></div>`).join('')}
-      <div class="note">الطريق خطر: لصوص وذئاب وعواصف. كل يوم سفر ممكن تصادف كمين!</div>
-      ${P.town === TOWNS.length - 1 ? '<div class="note">🏆 وصلت بغداد — نهاية الطريق في النسخة دي. الإصدار الجاي: مدن وطرق جديدة!</div>' : ''}`;
-    B.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => travel(+b.dataset.go)));
-  }
+function spawnMob(delay){
+ let x,z,tries=0;
+ do{x=(Math.random()-0.5)*400;z=(Math.random()-0.5)*400;tries++;}while(nearTown(x,z,22)&&tries<30);
+ const zone=Math.min(5,Math.floor((x+170)/68));
+ const t=MOB_TYPES[Math.random()<(zone<2?0.55:0.3)?0:(Math.random()<0.75?1:2)];
+ const lvl=1+zone;
+ const m={type:t,mesh:buildMobMesh(t),sx:x,sz:z,x,z,hp:Math.round(t.hp*22*(1+zone*0.5)),atk:Math.round(t.atk*4*(1+zone*0.5)),xp:Math.round(t.xp*(1+zone*0.4)),gold:t.gold,lvl,state:'idle',wt:0,tx:x,tz:z,cd:0,dead:delay||0};
+ m.maxhp=m.hp;m.mesh.position.set(x,terrainH(x,z),z);
+ mobs.push(m);
 }
-function buyGood(id) {
-  const g = GOODS.find(x => x.id === id), p = buyPrice(g);
-  if (P.coins < p) return toast('ماعندكش كوينز كفاية 🪙');
-  P.coins -= p; P.inv[id] = (P.inv[id] || 0) + 1; save(); renderTown(); toast('اشتريت ' + g.name + ' ' + g.icon);
+// ---------- combat ----------
+let target=null,atkCd=0,sk1Cd=0,sk2Cd=0;
+function dmgNum(x,y,z,txt,col){
+ const v=new THREE.Vector3(x,y,z).project(camera);
+ const d=document.createElement('div');d.className='dmg';d.textContent=txt;d.style.color=col||'#fff';
+ d.style.left=((v.x*0.5+0.5)*innerWidth-10)+'px';d.style.top=((-v.y*0.5+0.5)*innerHeight)+'px';
+ document.body.appendChild(d);
+ requestAnimationFrame(()=>{d.style.transform='translateY(-46px)';d.style.opacity='0';});
+ setTimeout(()=>d.remove(),850);
 }
-function sellGood(id) {
-  const g = GOODS.find(x => x.id === id);
-  if (!(P.inv[id] > 0)) return toast('ماعندكش منها حاجة');
-  P.inv[id]--; if (!P.inv[id]) delete P.inv[id];
-  const p = sellPrice(g); P.coins += p; save(); renderTown(); toast('بِعت ' + g.name + ' بـ 🪙' + p);
+function log(m,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=m;$('tlog').appendChild(d);while($('tlog').children.length>7)$('tlog').firstChild.remove();}
+function hitMob(m,mult,skillTxt){
+ if(!m||m.dead>0)return;
+ const dmg=Math.max(1,Math.round(atkVal()*mult*(0.9+Math.random()*0.2)));
+ m.hp-=dmg;dmgNum(m.mesh.position.x,m.mesh.position.y+2.2,m.mesh.position.z,'-'+dmg,'#ffd060');
+ m.state='chase';
+ if(m.hp<=0)killMob(m);else if(skillTxt)log(skillTxt+' (-'+dmg+')','me');
 }
-
-// ---------- travel & combat ----------
-let C = null;
-function travel(to) {
-  const days = 1;
-  toast('سافرت نحو ' + TOWNS[to].name + '...');
-  P.day += days;
-  P.town = to;
-  const roll = Math.random();
-  if (roll < 0.35) { save(); startCombat(); return; }
-  if (roll < 0.45) {
-    const keys = Object.keys(P.inv);
-    if (keys.length && Math.random() < 0.6) { const k = keys[Math.floor(Math.random() * keys.length)]; P.inv[k]--; if (!P.inv[k]) delete P.inv[k]; bigfx('🌪️ عاصفة رملية!', 'ضاعت منك بضاعة في العاصفة'); }
-    else { const loss = Math.min(P.coins, 10 + Math.floor(Math.random() * 20)); P.coins -= loss; bigfx('🌪️ عاصفة رملية!', 'خسرت 🪙' + loss + ' في العاصفة'); }
-  } else if (roll > 0.92) {
-    const find = 15 + Math.floor(Math.random() * 30); P.coins += find; bigfx('✨ حظ سعيد!', 'لقيت 🪙' + find + ' على الطريق');
-  }
-  save(); renderTown();
+function killMob(m){
+ m.dead=22;m.state='dead';m.mesh.visible=false;
+ const g=m.gold,gg=g[0]+Math.floor(Math.random()*(g[1]-g[0]+1));
+ const gold=P.cls==='hunter'?Math.round(gg*1.5):gg;
+ const xp=P.cls==='hunter'?Math.round(m.xp*1.3):m.xp;
+ P.coins+=gold;P.xp+=xp;P.kills++;
+ log('🏆 قتلت '+m.type.name+' — 🪙'+gold+' · '+xp+'XP','gold');
+ dmgNum(m.mesh.position.x,m.mesh.position.y+2,m.mesh.position.z,'+🪙'+gold,'#e8c96a');
+ while(P.xp>=xpNeed()){P.xp-=xpNeed();P.lvl++;P.maxhp+=14;P.maxmp+=6;P.hp=P.maxhp;P.mp=P.maxmp;
+  log('🎉 مستوى جديد! LV.'+P.lvl,'gold');toast('🎉 وصلت مستوى '+P.lvl+'!');}
+ if(target===m)target=null;
+ save();renderHud();
+ setTimeout(()=>respawn(m),20000);
 }
-function startCombat() {
-  const t = P.town;
-  let pool = [ENEMIES[0], ENEMIES[1]];
-  if (t >= 2) pool.push(ENEMIES[2]);
-  if (t >= 4) pool = [ENEMIES[1], ENEMIES[2]];
-  const e = pool[Math.floor(Math.random() * pool.length)];
-  const mult = 1 + (P.lvl - 1) * 0.25;
-  C = { foe: { name: e.name, icon: e.icon, hp: Math.round(e.hp * 24 * mult), maxhp: Math.round(e.hp * 24 * mult), atk: Math.round(e.atk * 5 * mult), xp: Math.round(e.xp * mult), gold: e.gold }, skillCd: 0, poison: 0, over: false };
-  $('combat').classList.remove('hidden');
-  $('combatLog').innerHTML = `<div class="sys">⚠️ كمين! ظهر لك ${e.name} في الطريق</div>`;
-  renderCombat();
+function respawn(m){
+ m.hp=m.maxhp;m.dead=0;m.state='idle';m.x=m.sx;m.z=m.sz;
+ m.mesh.position.set(m.x,terrainH(m.x,m.z),m.z);m.mesh.visible=true;
 }
-function clog(m, cls) { const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = m; $('combatLog').appendChild(d); $('combatLog').scrollTop = 1e9; }
-function renderCombat() {
-  $('cbName').textContent = C.foe.name;
-  $('cbIcon').textContent = C.foe.icon;
-  $('cbFoeBar').style.width = Math.max(0, C.foe.hp / C.foe.maxhp * 100) + '%';
-  $('cbFoeTxt').textContent = C.foe.name + ' ' + Math.max(0, C.foe.hp) + '/' + C.foe.maxhp;
-  $('cbMeBar').style.width = Math.max(0, P.hp / P.maxhp * 100) + '%';
-  $('cbMeTxt').textContent = P.name + ' ' + Math.max(0, P.hp) + '/' + P.maxhp;
-  $('cbPotN').textContent = P.potions;
-  $('cbSkill').textContent = '✨ ' + CLASSES.find(c => c.id === P.cls).skill + (C.skillCd > 0 ? ' (' + C.skillCd + ')' : '');
-  $('cbSkill').disabled = C.skillCd > 0 || C.over;
-  $('cbAtk').disabled = C.over; $('cbPot').disabled = C.over || !P.potions; $('cbFlee').disabled = C.over;
+function playerHurt(dmg,from){
+ const d=Math.max(1,dmg-defVal());P.hp-=d;
+ dmgNum(player.position.x,player.position.y+2.4,player.position.z,'-'+d,'#ff6a5a');
+ if(navigator.vibrate)navigator.vibrate(40);
+ if(P.hp<=0){P.hp=Math.round(P.maxhp/2);const loss=Math.round(P.coins*0.2);P.coins-=loss;
+  const t=TOWNS[P.town];player.position.set(t.x,0,t.z+6);
+  log('💀 وقعت! خسرت 🪙'+loss+' ورجعت لـ'+t.name,'foe');toast('💀 وقعت في المعركة');}
+ renderHud();save();
 }
-function foeTurn() {
-  if (C.over) return;
-  if (C.poison > 0) { const pd = Math.round(C.foe.maxhp * 0.08); C.foe.hp -= pd; C.poison--; clog('🟢 السم يأكل ' + C.foe.name + ' (-' + pd + ')', 'me'); if (C.foe.hp <= 0) return winFight(); }
-  const dmg = Math.max(1, C.foe.atk - defVal() + Math.floor(Math.random() * 3) - 1);
-  P.hp -= dmg;
-  clog(C.foe.icon + ' ' + C.foe.name + ' يهاجمك (-' + dmg + ')', 'foe');
-  if (P.hp <= 0) return loseFight();
-  renderCombat();
+// ---------- input: joystick + camera ----------
+const joy={on:false,id:-1,x:0,y:0};
+const joyEl=$('joy'),joyK=$('joyK');
+function joyStart(e){const t=e.changedTouches[0];joy.on=true;joy.id=t.identifier;
+ const r=joyEl.getBoundingClientRect();joy.cx=r.left+60;joy.cy=r.top+60;}
+function joyMove(e){for(const t of e.changedTouches){if(t.identifier!==joy.id)continue;
+ let dx=t.clientX-joy.cx,dy=t.clientY-joy.cy;const len=Math.hypot(dx,dy);
+ if(len>44){dx*=44/len;dy*=44/len;}
+ joy.x=dx/44;joy.y=dy/44;joyK.style.left=(34+dx)+'px';joyK.style.top=(34+dy)+'px';}}
+function joyEnd(e){for(const t of e.changedTouches){if(t.identifier===joy.id){joy.on=false;joy.x=joy.y=0;joyK.style.left='34px';joyK.style.top='34px';}}}
+joyEl.addEventListener('touchstart',e=>{e.preventDefault();joyStart(e);},{passive:false});
+joyEl.addEventListener('touchmove',e=>{e.preventDefault();joyMove(e);},{passive:false});
+joyEl.addEventListener('touchend',joyEnd);joyEl.addEventListener('touchcancel',joyEnd);
+const keys={};
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+let camDrag=null;
+addEventListener('touchstart',e=>{
+ for(const t of e.changedTouches){
+  if(t.clientX>innerWidth*0.45&&!e.target.closest('.hbtn')&&!e.target.closest('#actBtn')&&!e.target.closest('#town'))
+   camDrag={id:t.identifier,x:t.clientX,t0:Date.now(),moved:0};
+ }},{passive:true});
+addEventListener('touchmove',e=>{
+ if(!camDrag)return;
+ for(const t of e.changedTouches){if(t.identifier!==camDrag.id)continue;
+  const dx=t.clientX-camDrag.x;camDrag.moved+=Math.abs(dx);
+  camYaw-=dx*0.008;camDrag.x=t.clientX;}},{passive:true});
+addEventListener('touchend',e=>{
+ if(!camDrag)return;
+ for(const t of e.changedTouches){if(t.identifier!==camDrag.id)continue;
+  if(camDrag.moved<8&&Date.now()-camDrag.t0<300)tapTarget(t.clientX,t.clientY);
+  camDrag=null;}});
+const rayc=new THREE.Raycaster();
+function tapTarget(px,py){
+ if(!player)return;
+ const nd=new THREE.Vector2((px/innerWidth)*2-1,-(py/innerHeight)*2+1);
+ rayc.setFromCamera(nd,camera);
+ let best=null,bd=25;
+ for(const m of mobs){if(m.dead>0)continue;
+  const d=rayc.ray.distanceToPoint(m.mesh.position);
+  if(d<1.6&&m.mesh.position.distanceTo(camera.position)<bd){best=m;bd=d;}}
+ target=best;renderTarget();
 }
-function winFight() {
-  C.over = true;
-  const g = C.foe.gold, gold = g[0] + Math.floor(Math.random() * (g[1] - g[0] + 1));
-  const gold2 = P.cls === 'hunter' ? Math.round(gold * 1.5) : gold;
-  P.coins += gold2;
-  let xp = C.foe.xp; if (P.cls === 'hunter') xp = Math.round(xp * 1.3);
-  P.xp += xp; P.kills++;
-  clog('🏆 انتصرت! كسبت 🪙' + gold2 + ' و ' + xp + ' XP', 'me');
-  renderHud();
-  while (P.xp >= xpNeed()) {
-    P.xp -= xpNeed(); P.lvl++; P.maxhp += 12; P.hp = P.maxhp;
-    bigfx('🎉 مستوى جديد! LV.' + P.lvl, 'صحتك وهجومك زادوا');
-  }
-  save();
-  setTimeout(() => { $('combat').classList.add('hidden'); renderTown(); }, 1500);
-  renderCombat();
+function renderTarget(){
+ const f=$('tframe');
+ if(target&&target.dead<=0){f.style.display='block';$('tfName').textContent=target.type.name+' LV.'+target.lvl;
+  $('tfBar').style.width=Math.max(0,target.hp/target.maxhp*100)+'%';}
+ else f.style.display='none';
 }
-function loseFight() {
-  C.over = true;
-  const loss = Math.round(P.coins * 0.2); P.coins -= loss;
-  P.hp = Math.round(P.maxhp / 2);
-  clog('💀 وقعت في المعركة... خسرت 🪙' + loss + ' وصحوت في ' + TOWNS[P.town].name, 'foe');
-  save();
-  setTimeout(() => { $('combat').classList.add('hidden'); renderTown(); }, 2200);
-  renderCombat();
-}
-$('cbAtk').addEventListener('click', () => {
-  if (C.over) return;
-  const dmg = Math.max(1, atkVal() + Math.floor(Math.random() * 4) - 1);
-  C.foe.hp -= dmg;
-  clog('⚔️ ضربت ' + C.foe.name + ' (-' + dmg + ')', 'me');
-  if (C.skillCd > 0) C.skillCd--;
-  if (C.foe.hp <= 0) return winFight();
-  foeTurn(); renderCombat();
+// ---------- buttons ----------
+function pressCd(el,cd){const c=el.querySelector('.cd');c.classList.remove('hidden');c.textContent=Math.ceil(cd);
+ const iv=setInterval(()=>{cd-=0.1;if(cd<=0){clearInterval(iv);c.classList.add('hidden');}else c.textContent=Math.ceil(cd);},100);}
+$('bAtk').addEventListener('click',()=>{
+ if(atkCd>0||!player)return;
+ atkCd=0.8;pressCd($('bAtk'),0.8);
+ let t=target;
+ if(!t||t.dead>0||t.mesh.position.distanceTo(player.position)>12){t=null;let bd=12;
+  for(const m of mobs){if(m.dead>0)continue;const d=m.mesh.position.distanceTo(player.position);if(d<bd){bd=d;t=m;}}}
+ if(t&&t.mesh.position.distanceTo(player.position)<2.6){target=t;hitMob(t,1);
+  playerG.userData.sword.rotation.z=-1.6;setTimeout(()=>playerG.userData.sword.rotation.z=-0.5,180);}
+ else if(t){target=t;renderTarget();}
+ renderTarget();
 });
-$('cbSkill').addEventListener('click', () => {
-  if (C.over || C.skillCd > 0) return;
-  if (P.cls === 'warrior') {
-    const dmg = Math.max(2, atkVal() * 2);
-    C.foe.hp -= dmg; C.skillCd = 3;
-    clog('✨ ضربة قاضية! (-' + dmg + ')', 'me');
-    if (C.foe.hp <= 0) return winFight();
-  } else if (P.cls === 'hunter') {
-    const dmg = Math.max(1, Math.round(atkVal() * 1.5));
-    C.foe.hp -= dmg; C.poison = 3; C.skillCd = 3;
-    clog('✨ سهم قاتل! (-' + dmg + ') والعدو اتسمّم 🟢', 'me');
-    if (C.foe.hp <= 0) return winFight();
-  } else {
-    const fee = Math.min(P.coins, 20 + P.lvl * 10);
-    P.coins -= fee; C.over = true;
-    clog('💰 دفعت 🪙' + fee + ' رشوة — ' + C.foe.name + ' سابك ومشي', 'sys');
-    save(); renderHud();
-    setTimeout(() => { $('combat').classList.add('hidden'); renderTown(); }, 1400);
-    return renderCombat();
+$('bSk1').addEventListener('click',()=>{
+ if(sk1Cd>0||!player||P.mp<8)return;
+ P.mp-=8;sk1Cd=6;pressCd($('bSk1'),6);
+ if(P.cls==='trader'){const fee=Math.min(P.coins,15+P.lvl*5);P.coins-=fee;
+  if(target&&target.dead<=0){log('💰 رشوت '+target.type.name+' بـ🪙'+fee,'sys');killMobRewardless(target);}else toast('اختار عدو الأول');}
+ else if(P.cls==='warrior'){if(target&&target.dead<=0&&target.mesh.position.distanceTo(player.position)<3.2){hitMob(target,2.5,'✨ ضربة قاضية!');}
+  else toast('العدو بعيد');}
+ else{if(target&&target.dead<=0&&target.mesh.position.distanceTo(player.position)<18){hitMob(target,1.8,'✨ سهم قاتل!');target.poison=4;}
+  else toast('اختار عدو الأول');}
+ renderHud();save();
+});
+$('bSk2').addEventListener('click',()=>{
+ if(sk2Cd>0||!player||P.mp<14)return;
+ if(P.cls==='trader'){P.hp=Math.min(P.maxhp,P.hp+Math.round(P.maxhp*0.35));P.mp-=14;sk2Cd=15;pressCd($('bSk2'),15);
+  log('🧿 حيلة التاجر — استعدت صحة','me');}
+ else if(P.cls==='warrior'){P.mp-=14;sk2Cd=12;pressCd($('bSk2'),12);
+  let hit=0;for(const m of mobs){if(m.dead>0)continue;if(m.mesh.position.distanceTo(player.position)<4){hitMob(m,1.6,'');hit++;}}
+  if(hit)log('💥 زلزال! ضربت '+hit+' أعداء','me');else toast('مفيش أعداء حواليك');}
+ else{P.mp-=14;sk2Cd=10;pressCd($('bSk2'),10);
+  const a=camYaw+Math.PI;player.position.x+=Math.sin(a)*6;player.position.z+=Math.cos(a)*6;
+  log('💨 ومضة للخلف','me');}
+ renderHud();save();
+});
+function killMobRewardless(m){m.dead=22;m.mesh.visible=false;m.state='dead';if(target===m)target=null;renderTarget();setTimeout(()=>respawn(m),20000);}
+$('bPot').addEventListener('click',()=>{
+ if(!player||P.potions<=0)return toast('مفيش جرعات — اشترِ من النُّزُل');
+ if(P.hp>=P.maxhp)return toast('صحتك كاملة');
+ P.potions--;P.hp=Math.min(P.maxhp,P.hp+Math.round(P.maxhp*0.4));
+ log('🧪 جرعة شفاء','me');renderHud();save();
+});
+// ---------- town UI ----------
+let townOpen=false,curTab='market';
+function nearTownNow(){if(!player)return null;
+ for(const t of TOWNS){if(Math.hypot(t.x-player.position.x,t.z-player.position.z)<11)return t;}return null;}
+function openTown(t){
+ townOpen=true;P.town=t.id;save();
+ $('town').classList.remove('hidden');$('townName').textContent=t.name+' — '+t.sub;
+ selTab('market');
+}
+$('townClose').addEventListener('click',()=>{townOpen=false;$('town').classList.add('hidden');});
+document.querySelectorAll('#townTabs button').forEach(b=>b.addEventListener('click',()=>selTab(b.dataset.t)));
+function selTab(t){curTab=t;document.querySelectorAll('#townTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));renderTown();}
+function renderTown(){
+ renderHud();const B=$('townBody');
+ if(curTab==='market'){
+  B.innerHTML='<div class="sect">⚖️ سوق '+TOWNS[P.town].name+'</div>'+GOODS.map(g=>{const o=P.inv[g.id]||0;
+   return `<div class="good"><div class="gi">${g.icon}</div><div class="gn"><b>${g.name}</b><small>معك: ${o}</small></div>
+   <div class="pr">شراء 🪙${buyPrice(g)}<small>بيع 🪙${sellPrice(g)}</small></div>
+   <div><button class="btn small" data-b="${g.id}">شراء</button><button class="btn small ghost" data-s="${g.id}">بيع</button></div></div>`;}).join('')
+   +'<div class="note">الأسعار تتغير يومياً وتختلف من مدينة لمدينة — اشترِ الرخيص وبِع الغالي</div>';
+  B.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>buyGood(b.dataset.b)));
+  B.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>sellGood(b.dataset.s)));
+ }else if(curTab==='inn'){
+  const cost=10+P.lvl*5;
+  B.innerHTML=`<div class="sect">🛏️ النُّزُل</div>
+   <div class="good"><div class="gi">🛏️</div><div class="gn"><b>استراحة كاملة</b><small>صحة ومانا كاملة + يوم</small></div><div class="pr">🪙${cost}</div><div><button class="btn small" id="restBtn">استراحة</button></div></div>
+   <div class="good"><div class="gi">🧪</div><div class="gn"><b>جرعة شفاء</b><small>تشفي 40% في أي وقت</small></div><div class="pr">🪙30</div><div><button class="btn small" id="potBtn">شراء</button></div></div>`;
+  $('restBtn').addEventListener('click',()=>{if(P.coins<cost)return toast('ماعندكش كوينز كفاية 🪙');P.coins-=cost;P.hp=P.maxhp;P.mp=P.maxmp;P.day++;save();renderTown();toast('نمت مرتاح 😴');});
+  $('potBtn').addEventListener('click',()=>{if(P.coins<30)return toast('ماعندكش كوينز كفاية 🪙');P.coins-=30;P.potions++;save();renderTown();toast('اشتريت جرعة 🧪');});
+ }else if(curTab==='smith'){
+  const nw=WEAPONS[P.weapon+1],na=ARMORS[P.armor+1];
+  B.innerHTML=`<div class="sect">⚒️ الحدّاد</div>
+   <div class="good"><div class="gi">🗡️</div><div class="gn"><b>سلاحك: ${WEAPONS[P.weapon].name}</b><small>هجوم +${WEAPONS[P.weapon].atk}</small></div>${nw?`<div class="pr">${nw.name} +${nw.atk}<small>🪙${nw.cost}</small></div><div><button class="btn small" id="upW">ترقية</button></div>`:'<div class="pr">أقصى ترقية 👑</div>'}</div>
+   <div class="good"><div class="gi">🛡️</div><div class="gn"><b>درعك: ${ARMORS[P.armor].name}</b><small>دفاع +${ARMORS[P.armor].def}</small></div>${na?`<div class="pr">${na.name} +${na.def}<small>🪙${na.cost}</small></div><div><button class="btn small" id="upA">ترقية</button></div>`:'<div class="pr">أقصى ترقية 👑</div>'}</div>`;
+  if(nw)$('upW').addEventListener('click',()=>{if(P.coins<nw.cost)return toast('ماعندكش كوينز كفاية 🪙');P.coins-=nw.cost;P.weapon++;save();renderTown();toast('سلاح جديد 🗡️');});
+  if(na)$('upA').addEventListener('click',()=>{if(P.coins<na.cost)return toast('ماعندكش كوينز كفاية 🪙');P.coins-=na.cost;P.armor++;save();renderTown();toast('درع جديد 🛡️');});
+ }else{
+  const items=GOODS.filter(g=>(P.inv[g.id]||0)>0);
+  B.innerHTML=`<div class="sect">🎒 حقيبتك</div>
+   <div class="good"><div class="gi">🧪</div><div class="gn"><b>جرعات الشفاء</b></div><div class="pr">x${P.potions}</div></div>
+   <div class="good"><div class="gi">💀</div><div class="gn"><b>عدو قتلته</b></div><div class="pr">${P.kills}</div></div>
+   ${items.length?items.map(g=>`<div class="good"><div class="gi">${g.icon}</div><div class="gn"><b>${g.name}</b></div><div class="pr">x${P.inv[g.id]}<small>يُباع هنا 🪙${sellPrice(g)}</small></div></div>`).join(''):'<div class="note">حقيبتك فاضية — اشترِ من السوق وبِع في مدينة تانية 🐪</div>'}`;
+ }
+}
+function buyGood(id){const g=GOODS.find(x=>x.id===id),p=buyPrice(g);
+ if(P.coins<p)return toast('ماعندكش كوينز كفاية 🪙');
+ P.coins-=p;P.inv[id]=(P.inv[id]||0)+1;save();renderTown();toast('اشتريت '+g.name+' '+g.icon);}
+function sellGood(id){const g=GOODS.find(x=>x.id===id);
+ if(!(P.inv[id]>0))return toast('ماعندكش منها حاجة');
+ P.inv[id]--;if(!P.inv[id])delete P.inv[id];
+ const p=sellPrice(g);P.coins+=p;save();renderTown();toast('بِعت '+g.name+' بـ🪙'+p);}
+// ---------- HUD / minimap ----------
+function renderHud(){
+ if(!P)return;
+ $('hudName').textContent=P.name+' · '+CLASSES.find(c=>c.id===P.cls).name;
+ $('hudLvl').textContent=P.lvl;$('hudCoins').textContent=P.coins;$('hudDay').textContent=P.day;
+ $('hpBar').style.width=Math.max(0,P.hp/P.maxhp*100)+'%';$('hpTxt').textContent=Math.max(0,P.hp)+'/'+P.maxhp;
+ $('mpBar').style.width=Math.max(0,P.mp/P.maxmp*100)+'%';$('mpTxt').textContent=Math.max(0,P.mp)+'/'+P.maxmp;
+ $('xpBar').style.width=Math.min(100,P.xp/xpNeed()*100)+'%';$('xpTxt').textContent='XP '+P.xp+'/'+xpNeed();
+ $('potN').textContent=P.potions;
+ const sk=CLASSES.find(c=>c.id===P.cls);
+ $('bSk1').querySelector('small').textContent=sk.s1;$('bSk2').querySelector('small').textContent=sk.s2;
+}
+const mm=$('minimap').getContext('2d');
+let mmT=0;
+function drawMinimap(){
+ const W=110,C=W/2,s=W/460;
+ mm.clearRect(0,0,W,W);
+ mm.fillStyle='#c8a86a33';mm.beginPath();mm.arc(C,C,C-2,0,6.283);mm.fill();
+ mm.strokeStyle='#e8c96a55';mm.beginPath();
+ TOWNS.forEach((t,i)=>{const x=C+t.x*s,y=C+t.z*s;i?mm.lineTo(x,y):mm.moveTo(x,y);});mm.stroke();
+ mm.fillStyle='#e8c96a';
+ TOWNS.forEach(t=>{mm.beginPath();mm.arc(C+t.x*s,C+t.z*s,3,0,6.283);mm.fill();});
+ mm.fillStyle='#ff6a5a';
+ for(const m of mobs){if(m.dead>0)continue;
+  const dx=m.x-player.position.x,dz=m.z-player.position.z;
+  if(Math.hypot(dx,dz)<90){mm.beginPath();mm.arc(C+(player.position.x+dx)*s*1.0- player.position.x*s+C*0, 0,0,0,0);mm.fill();}}
+ // player-centered dots
+ mm.fillStyle='#ff6a5a';
+ for(const m of mobs){if(m.dead>0)continue;
+  const dx=m.x-player.position.x,dz=m.z-player.position.z;
+  if(Math.hypot(dx,dz)<100){mm.beginPath();mm.arc(C+dx*s*1.1,C+dz*s*1.1,1.6,0,6.283);mm.fill();}}
+ mm.fillStyle='#fff';mm.save();mm.translate(C,C);mm.rotate(Math.atan2(Math.sin(camYaw),Math.cos(camYaw))*0+player.rotation.y*0);
+ mm.beginPath();mm.arc(0,0,3.4,0,6.283);mm.fill();mm.restore();
+}
+// ---------- game loop ----------
+let bob=0;
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(0.05,clock.getDelta());
+ if(player&&!townOpen){
+  // movement
+  let mx=0,mz=0;
+  if(joy.on){mx=joy.x;mz=joy.y;}
+  if(keys['w']||keys['arrowup'])mz-=1;if(keys['s']||keys['arrowdown'])mz+=1;
+  if(keys['a']||keys['arrowleft'])mx-=1;if(keys['d']||keys['arrowright'])mx+=1;
+  const len=Math.hypot(mx,mz);
+  if(len>0.1){
+   const spd=(P.cls==='hunter'?7:6)*(len>1?1:len);
+   const ang=Math.atan2(mx,mz)+camYaw;
+   player.position.x+=Math.sin(ang)*spd*dt;
+   player.position.z+=Math.cos(ang)*spd*dt;
+   player.position.x=Math.max(-225,Math.min(225,player.position.x));
+   player.position.z=Math.max(-225,Math.min(225,player.position.z));
+   player.rotation.y=ang;bob+=dt*10;
+   playerG.userData.armL.rotation.x=Math.sin(bob)*0.6;
+   playerG.userData.armR.rotation.x=-Math.sin(bob)*0.6;
   }
-  foeTurn(); renderCombat();
-});
-$('cbPot').addEventListener('click', () => {
-  if (C.over || !P.potions) return;
-  P.potions--;
-  const heal = Math.round(P.maxhp * 0.4);
-  P.hp = Math.min(P.maxhp, P.hp + heal);
-  clog('🧪 شربت جرعة (+' + heal + ')', 'me');
-  save(); foeTurn(); renderCombat();
-});
-$('cbFlee').addEventListener('click', () => {
-  if (C.over) return;
-  if (Math.random() < 0.55) {
-    C.over = true;
-    clog('🏃 هربت بسلام!', 'sys');
-    setTimeout(() => { $('combat').classList.add('hidden'); renderTown(); }, 900);
-  } else { clog('🏃 محاولة هروب فاشلة!', 'foe'); foeTurn(); }
-  renderCombat();
-});
-
+  player.position.y=terrainH(player.position.x,player.position.z);
+  playerG.position.copy(player.position);
+  P.mp=Math.min(P.maxmp,P.mp+dt*1.5);
+  // camera follow
+  const cx=player.position.x-Math.sin(camYaw)*camDist;
+  const cz=player.position.z-Math.cos(camYaw)*camDist;
+  camera.position.lerp(new THREE.Vector3(cx,player.position.y+camH,cz),0.1);
+  camera.lookAt(player.position.x,player.position.y+1.6,player.position.z);
+  // mobs AI
+  for(const m of mobs){
+   if(m.dead>0)continue;
+   const d=m.mesh.position.distanceTo(player.position);
+   if(d>120)continue;
+   if(m.poison>0){m.poison-=dt;m.hp-=m.maxhp*0.05*dt;if(m.hp<=0){killMob(m);continue;}}
+   if(m.type.userDataSpin){}
+   if(m.mesh.userData.spin)m.mesh.userData.spin.rotation.y+=dt*2;
+   if(m.state==='idle'){
+    m.wt-=dt;
+    if(m.wt<=0){m.wt=2+Math.random()*3;m.tx=m.sx+(Math.random()-0.5)*20;m.tz=m.sz+(Math.random()-0.5)*20;}
+    moveMob(m,m.tx,m.tz,m.type.spd*0.3,dt);
+    if(d<m.type.aggro)m.state='chase';
+   }else if(m.state==='chase'){
+    if(d>40||nearTown(m.mesh.position.x,m.mesh.position.z,14)){m.state='idle';}
+    else if(d>2.1)moveMob(m,player.position.x,player.position.z,m.type.spd,dt);
+    else{m.cd-=dt;if(m.cd<=0){m.cd=1.3;playerHurt(m.atk,m);}}
+   }
+  }
+  // town proximity button
+  const nt=nearTownNow();
+  if(nt){$('actBtn').style.display='block';$('actBtn').textContent='🏘️ دخول '+nt.name;
+   $('actBtn').onclick=()=>{openTown(nt);$('actBtn').style.display='none';};}
+  else $('actBtn').style.display='none';
+  mmT+=dt;if(mmT>0.25){mmT=0;drawMinimap();}
+  renderHudTick();
+ }
+ renderer.render(scene,camera);
+}
+function moveMob(m,tx,tz,spd,dt){
+ const dx=tx-m.mesh.position.x,dz=tz-m.mesh.position.z,l=Math.hypot(dx,dz);
+ if(l<0.3)return;
+ m.mesh.position.x+=dx/l*spd*dt;m.mesh.position.z+=dz/l*spd*dt;
+ m.mesh.position.y=terrainH(m.mesh.position.x,m.mesh.position.z);
+ m.mesh.rotation.y=Math.atan2(dx,dz);
+}
+let hudT=0;
+function renderHudTick(){hudT+=1;if(hudT%10===0)renderHud();if(target)renderTarget();}
 // ---------- boot ----------
-$('btnNew').addEventListener('click', () => { renderClasses(); $('inName').value = ''; show('scrCreate'); });
-$('btnBack').addEventListener('click', () => show('scrStart'));
-$('btnContinue').addEventListener('click', () => {
-  const s = load();
-  if (!s) return toast('مفيش رحلة محفوظة — ابدأ رحلة جديدة');
-  P = s; show('scrGame'); selTab('market'); toast('رجعت لرحلتك يا ' + P.name + ' 🐪');
+function show(id){['scrStart','scrCreate'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
+ $('hud').classList.toggle('hidden',!!id);$('joy').classList.toggle('hidden',!!id);$('hotbar').classList.toggle('hidden',!!id);}
+let selCls='trader';
+function renderClasses(){
+ $('clsRow').innerHTML=CLASSES.map(c=>`<div class="cls${c.id===selCls?' sel':''}" data-c="${c.id}">
+  <img src="${c.icon}"><b>${c.name}</b><small>${c.desc}</small></div>`).join('');
+ $('clsRow').querySelectorAll('.cls').forEach(el=>el.addEventListener('click',()=>{selCls=el.dataset.c;renderClasses();}));
+}
+function startGame(){
+ if(!playerG){playerG=buildPlayer(P.cls);player=new THREE.Object3D();}
+ if(playerG.userData.robe)playerG.userData.robe.material.color.setHex(CLASSES.find(c=>c.id===P.cls).col);
+ player.position.set(P.x||TOWNS[0].x,0,(P.z!=null?P.z:TOWNS[0].z+6));
+ camYaw=Math.PI;
+ show(null);renderHud();drawMinimap();
+ log('🐪 أهلاً بيك في طريق الحرير يا '+P.name,'sys');
+ log('تحرك بالعصا، اضغط على عدو تستهدفه','sys');
+}
+$('btnNew').addEventListener('click',()=>{renderClasses();$('inName').value='';show('scrCreate');});
+$('btnBack').addEventListener('click',()=>show('scrStart'));
+$('btnContinue').addEventListener('click',()=>{
+ const s=loadSave();if(!s)return toast('مفيش رحلة محفوظة');
+ P=s;startGame();toast('رجعت لرحلتك يا '+P.name+' 🐪');
 });
-$('btnStart').addEventListener('click', () => {
-  const nm = ($('inName').value || '').trim() || 'مسافر';
-  P = newPlayer(nm, selCls);
-  save(); show('scrGame'); selTab('market');
-  bigfx('🐪 بدأت الرحلة!', 'من شيآن إلى بغداد — بالتوفيق يا ' + nm);
+$('btnStart').addEventListener('click',()=>{
+ P=newPlayer(($('inName').value||'').trim()||'مسافر',selCls);
+ save();startGame();
 });
-document.querySelectorAll('#tabbar button').forEach(b => b.addEventListener('click', () => selTab(b.dataset.t)));
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+try{initGL();}catch(e){document.body.innerHTML='<div style="padding:40px;text-align:center">متصفحك مش بيدعم WebGL 😢<br>'+e.message+'</div>';}
 show('scrStart');
-try { if (load()) $('btnContinue').textContent = 'متابعة الرحلة 🐪'; } catch (e) {}
+try{if(loadSave())$('btnContinue').textContent='متابعة الرحلة 🐪';}catch(e){}
+setInterval(save,8000);
 </script>
 </body>
 </html>
