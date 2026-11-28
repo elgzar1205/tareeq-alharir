@@ -69,6 +69,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 .hbtn .mpc{position:absolute;top:1px;right:4px;font-size:8px;color:#8ad0ff;text-shadow:0 1px 2px #000}
 .hbtn .cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000}
 .hbtn .cd.hidden{display:none}
+#autoBtn{position:fixed;bottom:132px;right:8px;z-index:21;padding:9px 12px;border-radius:999px;background:#000a;border:2px solid #e8c96a44;color:#fff;font-size:11px;font-weight:800}
+#autoBtn.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a10;border-color:var(--gold)}
 #actBtn{position:fixed;bottom:290px;right:14px;z-index:21;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a10;font-weight:800;font-size:14px;display:none}
 /* chat bottom-center */
 #chat{position:fixed;bottom:12px;left:8px;width:134px;z-index:19;display:flex;flex-direction:column}
@@ -127,6 +129,7 @@ button{font-family:inherit;cursor:pointer;border:none}
   <div id="tlog"></div>
   <div id="chatRow"><input id="chatIn" maxlength="80" placeholder="اكتب رسالة..."><button id="chatSend">إرسال</button></div>
 </div>
+<button id="autoBtn" class="hidden">⚔️ تلقائي: OFF</button>
 <button id="actBtn"></button>
 <div id="town" class="hidden">
   <div id="townHead"><b id="townName"></b></div>
@@ -159,11 +162,11 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div id="verStamp"></div>
 <script src="three.min.js"></script>
 <script>
-const APP_VERSION='v0.3.5';
+const APP_VERSION='v0.3.6';
 document.getElementById('verStamp').textContent='طريق الحرير '+APP_VERSION+' 🐪';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2000);}
+function toast(m){if(window.__qT)return;const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2000);}
 window.__booted=false;
 function showErr(m){$('errMsg').textContent=m||'خطأ غير معروف';$('errBox').classList.remove('hidden');}
 addEventListener('error',e=>{if(!window.__booted)showErr(e.message||'مشكلة في تحميل اللعبة — جرّب تحديث الصفحة');});
@@ -698,6 +701,13 @@ function useSkill(i){
  P.mp-=sk.mp;skCd[i]=sk.cd;pressCd(el,sk.cd);
  renderHud();save();
 }
+// ---------- auto attack ----------
+let autoAtk=false;
+$('autoBtn').addEventListener('click',()=>{autoAtk=!autoAtk;
+ $('autoBtn').classList.toggle('on',autoAtk);
+ $('autoBtn').textContent=autoAtk?'⚔️ تلقائي: ON':'⚔️ تلقائي: OFF';
+ if(autoAtk)log('⚔️ الهجوم التلقائي شغال — بهاجم وبستخدم المهارات لوحدي','sys');
+ else log('الهجوم التلقائي مقفول','sys');});
 // ---------- input: joystick + camera ----------
 const joy={on:false,id:-1,x:0,y:0};
 const joyEl=$('joy'),joyK=$('joyK');
@@ -899,6 +909,27 @@ function animate(){
    playerG.userData.legR.rotation.x=Math.sin(bob)*0.7;
    playerG.userData.cape.rotation.x=0.15+Math.sin(bob*0.5)*0.12;
   }
+  if(autoAtk&&len<=0.1){
+   let t=target;
+   if(!t||t.dead>0||t.mesh.position.distanceTo(player.position)>35){t=nearestFoe(30);if(t){target=t;renderTarget();}}
+   if(t){
+    const dx=t.mesh.position.x-player.position.x,dz=t.mesh.position.z-player.position.z,dd=Math.hypot(dx,dz);
+    if(dd>2.3){
+     const spd=(P.cls==='hunter'?7:6)*(buffs.spd>0?1.4:1);
+     player.position.x+=dx/dd*spd*dt;player.position.z+=dz/dd*spd*dt;
+     player.position.x=Math.max(-225,Math.min(200,player.position.x));
+     player.position.z=Math.max(-225,Math.min(225,player.position.z));
+     player.rotation.y=Math.atan2(dx,dz);bob+=dt*10;
+     playerG.userData.armL.rotation.x=Math.sin(bob)*0.6;
+     playerG.userData.armR.rotation.x=-Math.sin(bob)*0.6;
+     playerG.userData.legL.rotation.x=-Math.sin(bob)*0.7;
+     playerG.userData.legR.rotation.x=Math.sin(bob)*0.7;
+    }else if(atkCd<=0){atkCd=0.8;pressCd($('bAtk'),0.8);swingSword();hitMob(t,1);renderTarget();}
+    if(nearestFoe(14)){window.__qT=true;
+     for(let i=0;i<6;i++){if(skCd[i]<=0&&P.mp>=SKILLS[P.cls][i].mp){useSkill(i);break;}}
+     window.__qT=false;}
+   }
+  }
   player.position.y=terrainH(player.position.x,player.position.z);
   playerG.position.copy(player.position);
   P.mp=Math.min(P.maxmp,P.mp+dt*1.5);
@@ -950,7 +981,7 @@ function renderHudTick(){hudT+=1;if(hudT%10===0)renderHud();if(target)renderTarg
 // ---------- boot ----------
 function show(id){['scrStart','scrCreate'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
  const on=!id;
- ['hudTL','joy','hotbar','chat','minimap','mmN'].forEach(e=>$(e).classList.toggle('hidden',!on));}
+ ['hudTL','joy','hotbar','chat','minimap','mmN','autoBtn'].forEach(e=>$(e).classList.toggle('hidden',!on));}
 let selCls='trader';
 function renderClasses(){
  $('clsRow').innerHTML=CLASSES.map(c=>`<div class="cls${c.id===selCls?' sel':''}" data-c="${c.id}">
