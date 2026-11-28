@@ -59,7 +59,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 #minimap{position:fixed;top:8px;right:8px;z-index:20;width:104px;height:104px;border-radius:50%;border:3px solid #e8c96a99;background:#d8b878;box-shadow:0 2px 10px #0006}
 #mmN{position:fixed;top:12px;right:48px;z-index:21;color:#fff;font-size:9px;font-weight:900;text-shadow:0 1px 2px #000;pointer-events:none}
 /* joystick bottom-left */
-#joy{position:fixed;bottom:86px;left:14px;width:118px;height:118px;border-radius:50%;background:#ffffff12;border:2px solid #ffffff22;z-index:21;touch-action:none}
+#joy{position:fixed;bottom:156px;left:14px;width:118px;height:118px;border-radius:50%;background:#ffffff12;border:2px solid #ffffff22;z-index:21;touch-action:none}
 #joyK{position:absolute;width:50px;height:50px;border-radius:50%;background:#e8c96a88;left:34px;top:34px}
 /* hotbar bottom-right: 4x2 grid + cooldown sweep */
 #hotbar{position:fixed;bottom:12px;right:8px;z-index:21;display:grid;grid-template-columns:repeat(4,54px);gap:6px}
@@ -69,12 +69,12 @@ button{font-family:inherit;cursor:pointer;border:none}
 .hbtn .mpc{position:absolute;top:1px;right:4px;font-size:8px;color:#8ad0ff;text-shadow:0 1px 2px #000}
 .hbtn .cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000}
 .hbtn .cd.hidden{display:none}
-#actBtn{position:fixed;bottom:200px;right:14px;z-index:21;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a10;font-weight:800;font-size:14px;display:none}
+#actBtn{position:fixed;bottom:290px;right:14px;z-index:21;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a10;font-weight:800;font-size:14px;display:none}
 /* chat bottom-center */
-#chat{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(44vw,300px);z-index:19;display:flex;flex-direction:column}
+#chat{position:fixed;bottom:12px;left:8px;width:134px;z-index:19;display:flex;flex-direction:column}
 #chatHead{background:#000a;border-radius:10px 10px 0 0;padding:4px 10px;font-size:11px;color:var(--dim);display:flex;justify-content:space-between;pointer-events:auto}
 #chatTgl{color:var(--gold);font-weight:900}
-#tlog{max-height:96px;overflow-y:auto;font-size:10.5px;line-height:1.65;pointer-events:auto;background:#0007;padding:4px 8px;text-shadow:0 1px 2px #000}
+#tlog{max-height:64px;overflow-y:auto;font-size:10.5px;line-height:1.65;pointer-events:auto;background:#0007;padding:4px 8px;text-shadow:0 1px 2px #000}
 #tlog .me{color:var(--green)} #tlog .foe{color:var(--red)} #tlog .sys{color:var(--dim)} #tlog .gold{color:var(--gold)}
 #chatRow{display:flex;gap:4px;background:#000a;border-radius:0 0 10px 10px;padding:4px}
 #chatIn{flex:1;min-width:0;background:#ffffff14;border:1px solid #ffffff22;border-radius:8px;color:#fff;font-size:12px;padding:5px 8px;font-family:inherit}
@@ -94,7 +94,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 .good .pr{text-align:left;font-size:13px;color:var(--gold);font-weight:800}.good .pr small{display:block;color:var(--dim);font-weight:400;font-size:11px}
 .note{color:var(--dim);font-size:12px;text-align:center;margin:10px 0}
 .sect{color:var(--gold);font-weight:800;margin:8px 0}
-#toast{position:fixed;bottom:230px;left:50%;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:88vw;text-align:center}
+#toast{position:fixed;bottom:300px;left:50%;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:88vw;text-align:center}
 #toast.on{opacity:1}
 #verStamp{position:fixed;bottom:2px;left:6px;font-size:10px;color:#ffffff30;z-index:70}
 </style>
@@ -152,7 +152,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div id="verStamp"></div>
 <script src="three.min.js"></script>
 <script>
-const APP_VERSION='v0.3.0';
+const APP_VERSION='v0.3.1';
 document.getElementById('verStamp').textContent='طريق الحرير '+APP_VERSION+' 🐪';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -184,7 +184,8 @@ const ARMORS=[{name:'ثوب سفر',def:0,cost:0},{name:'درع جلدي',def:2,
 const SAVE_KEY='th3d_save_v1';
 // ---------- state ----------
 let P=null;
-function newPlayer(name,cls){return{name,cls,lvl:1,xp:0,hp:50,maxhp:50,mp:30,maxmp:30,coins:100,potions:2,weapon:0,armor:0,inv:{},town:0,day:1,kills:0,x:TOWNS[0].x,z:TOWNS[0].z+6};}
+function townSpawn(t){const ga=Math.atan2(-t.z,-t.x);return{x:t.x+Math.cos(ga)*18,z:t.z+Math.sin(ga)*18};}
+function newPlayer(name,cls){const s=townSpawn(TOWNS[0]);return{name,cls,lvl:1,xp:0,hp:50,maxhp:50,mp:30,maxmp:30,coins:100,potions:2,weapon:0,armor:0,inv:{},town:0,day:1,kills:0,x:s.x,z:s.z};}
 function xpNeed(){return 50+(P.lvl-1)*70;}
 function atkVal(){let a=8+(P.lvl-1)*3+WEAPONS[P.weapon].atk;if(P.cls==='warrior')a=Math.round(a*1.3);return a;}
 function defVal(){return ARMORS[P.armor].def+(buffs.def>0?8:0);}
@@ -445,7 +446,7 @@ function playerHurt(dmg,from){
  dmgNum(player.position.x,player.position.y+2.4,player.position.z,'-'+d,'#ff6a5a');
  if(navigator.vibrate)navigator.vibrate(40);
  if(P.hp<=0){P.hp=Math.round(P.maxhp/2);const loss=Math.round(P.coins*0.2);P.coins-=loss;
-  const t=TOWNS[P.town];player.position.set(t.x,0,t.z+6);
+  const t=TOWNS[P.town];const s=townSpawn(t);player.position.set(s.x,0,s.z);
   log('💀 وقعت! خسرت 🪙'+loss+' ورجعت لـ'+t.name,'foe');toast('💀 وقعت في المعركة');}
  renderHud();save();
 }
@@ -760,7 +761,7 @@ function renderClasses(){
 function startGame(){
  if(!playerG){playerG=buildPlayer(P.cls);player=new THREE.Object3D();}
  if(playerG.userData.robe)playerG.userData.robe.material.color.setHex(CLASSES.find(c=>c.id===P.cls).col);
- player.position.set(P.x||TOWNS[0].x,0,(P.z!=null?P.z:TOWNS[0].z+6));
+ {const s=townSpawn(TOWNS[0]);player.position.set(P.x!=null?P.x:s.x,0,(P.z!=null?P.z:s.z));}
  camYaw=Math.PI;
  buildHotbar();
  show(null);renderHud();drawMinimap();
