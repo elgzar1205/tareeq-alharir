@@ -270,7 +270,8 @@ function renderMap() {
   svg.querySelectorAll('.townDot').forEach(el => el.addEventListener('click', () => { selTab('travel'); }));
 }
 function priceOf(g, tIdx) {
-  const mod = PRICE_MOD[g.id][tIdx == null ? P.town : tIdx];
+  if (tIdx == null) tIdx = P.town;
+  const mod = PRICE_MOD[g.id][tIdx];
   const wob = 1 + (Math.sin((P.day + 3) * (g.base + tIdx * 13)) * 0.15);
   return Math.max(2, Math.round(g.base * mod * wob));
 }
