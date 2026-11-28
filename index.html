@@ -159,7 +159,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div id="verStamp"></div>
 <script src="three.min.js"></script>
 <script>
-const APP_VERSION='v0.3.4';
+const APP_VERSION='v0.3.5';
 document.getElementById('verStamp').textContent='طريق الحرير '+APP_VERSION+' 🐪';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -932,6 +932,11 @@ function animate(){
   renderHudTick();
  }
  renderer.render(scene,camera);
+ if(!window.__pxChecked&&window.__booted){window.__fc=(window.__fc||0)+1;
+  if(window.__fc===120){window.__pxChecked=true;
+   try{const gl=renderer.getContext();const px=new Uint8Array(4);
+    gl.readPixels(Math.floor(gl.drawingBufferWidth/2),Math.floor(gl.drawingBufferHeight*0.25),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
+    if(px[0]<8&&px[1]<8&&px[2]<8)showErr('الشاشة مش بتعرض رسوميات — جرّب تحديث كروم أو افتح من متصفح تاني');}catch(e){}}}
 }
 function moveMob(m,tx,tz,spd,dt){
  const dx=tx-m.mesh.position.x,dz=tz-m.mesh.position.z,l=Math.hypot(dx,dz);
@@ -982,10 +987,7 @@ try{
 }catch(e){showErr(e.message);}
 $('errReload').addEventListener('click',()=>location.replace(location.pathname+'?v='+Date.now()));
 setTimeout(()=>{if(!window.__booted)showErr('التحميل أخد وقت أطول من اللازم — جرّب تحديث الصفحة');},15000);
-setTimeout(()=>{if(!window.__booted)return;
- try{const gl=renderer.getContext();const px=new Uint8Array(4);
-  gl.readPixels(Math.floor(gl.drawingBufferWidth/2),Math.floor(gl.drawingBufferHeight*0.25),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
-  if(px[0]<8&&px[1]<8&&px[2]<8)showErr('الشاشة مش بتعرض رسوميات — جرّب تحديث كروم أو افتح من متصفح تاني');}catch(e){}},3000);
+
 show('scrStart');
 try{if(loadSave())$('btnContinue').textContent='متابعة الرحلة 🐪';}catch(e){}
 setInterval(save,8000);
