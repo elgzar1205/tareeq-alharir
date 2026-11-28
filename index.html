@@ -72,7 +72,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 #actBtn{position:fixed;bottom:290px;right:14px;z-index:21;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a10;font-weight:800;font-size:14px;display:none}
 /* chat bottom-center */
 #chat{position:fixed;bottom:12px;left:8px;width:134px;z-index:19;display:flex;flex-direction:column}
-#chatHead{background:#000a;border-radius:10px 10px 0 0;padding:4px 10px;font-size:11px;color:var(--dim);display:flex;justify-content:space-between;pointer-events:auto}
+#chatHead{cursor:pointer;background:#000a;border-radius:10px 10px 0 0;padding:4px 10px;font-size:11px;color:var(--dim);display:flex;justify-content:space-between;pointer-events:auto}
 #chatTgl{color:var(--gold);font-weight:900}
 #tlog{max-height:64px;overflow-y:auto;font-size:10.5px;line-height:1.65;pointer-events:auto;background:#0007;padding:4px 8px;text-shadow:0 1px 2px #000}
 #tlog .me{color:var(--green)} #tlog .foe{color:var(--red)} #tlog .sys{color:var(--dim)} #tlog .gold{color:var(--gold)}
@@ -80,6 +80,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 #chatIn{flex:1;min-width:0;background:#ffffff14;border:1px solid #ffffff22;border-radius:8px;color:#fff;font-size:12px;padding:5px 8px;font-family:inherit}
 #chatSend{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a10;border-radius:8px;font-size:12px;font-weight:800;padding:5px 10px}
 #chat.mini #tlog,#chat.mini #chatRow{display:none}
+#chatLast{display:inline-block;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+@media (max-width:380px){#hotbar{grid-template-columns:repeat(4,48px);gap:5px}.hbtn{width:48px;height:48px;font-size:18px}}
 .dmg{position:fixed;z-index:18;font-weight:900;font-size:16px;pointer-events:none;text-shadow:0 1px 3px #000;transition:transform .8s ease-out,opacity .8s}
 /* town panel */
 #town{position:fixed;inset:0;z-index:25;background:linear-gradient(180deg,#0d0820ee,#1a0f2eee);display:flex;flex-direction:column;padding:14px 12px calc(12px + env(safe-area-inset-bottom))}
@@ -120,8 +122,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div id="mmN" class="hidden">N</div>
 <div id="joy" class="hidden"><div id="joyK"></div></div>
 <div id="hotbar" class="hidden"></div>
-<div id="chat" class="hidden">
-  <div id="chatHead"><span>💬 شات الرحلة</span><span id="chatTgl">▼</span></div>
+<div id="chat" class="hidden mini">
+  <div id="chatHead"><span>💬 <span id="chatLast">شات الرحلة</span></span><span id="chatTgl">▲</span></div>
   <div id="tlog"></div>
   <div id="chatRow"><input id="chatIn" maxlength="80" placeholder="اكتب رسالة..."><button id="chatSend">إرسال</button></div>
 </div>
@@ -157,7 +159,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div id="verStamp"></div>
 <script src="three.min.js"></script>
 <script>
-const APP_VERSION='v0.3.2';
+const APP_VERSION='v0.3.3';
 document.getElementById('verStamp').textContent='طريق الحرير '+APP_VERSION+' 🐪';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -185,16 +187,16 @@ const TOWNS=[
  {id:3,name:'سمرقند',sub:'جوهرة الطريق',x:35,z:-20},{id:4,name:'بخارى',sub:'مدينة العلم',x:100,z:25},{id:5,name:'بغداد',sub:'دار السلام',x:165,z:-15}];
 const PRICE_MOD={silk:[.6,.8,1.1,1.4,1.7,2.1],spice:[2,1.6,1.2,.9,.8,.7],china:[.7,.9,1.2,1.5,1.8,2.2],carpet:[2.2,1.9,1.5,1.1,.8,.9],tea:[.5,.8,1.2,1.6,2,2.4],incense:[2.3,2,1.6,1.2,.9,.6],jade:[1.8,1.4,.9,1,1.3,1.7],gold:[1,1,1,1,1,1]};
 const MOB_TYPES=[
- {id:'wolf',name:'ذئب الصحراء',hp:.7,atk:.7,spd:7,xp:10,gold:[5,15],col:0x7a6a55,aggro:14},
- {id:'bandit',name:'لص الطريق',hp:1,atk:1,spd:6,xp:18,gold:[12,35],col:0x4a3a5a,aggro:16},
- {id:'spirit',name:'روح الرمال',hp:1.4,atk:1.3,spd:5,xp:32,gold:[30,70],col:0xc8a838,aggro:18}];
-const WEAPONS=[{name:'خنجر',atk:2,cost:0},{name:'سيف قصير',atk:5,cost:150},{name:'سيف دمشقي',atk:9,cost:400},{name:'سيف القائد',atk:14,cost:900}];
-const ARMORS=[{name:'ثوب سفر',def:0,cost:0},{name:'درع جلدي',def:2,cost:120},{name:'درع سلسلة',def:4,cost:350},{name:'درع ملكي',def:7,cost:800}];
+ {id:'wolf',name:'ذئب الصحراء',hp:.7,atk:.7,spd:7,xp:10,gold:[15,35],col:0x7a6a55,aggro:14},
+ {id:'bandit',name:'لص الطريق',hp:1,atk:1,spd:6,xp:18,gold:[30,70],col:0x4a3a5a,aggro:16},
+ {id:'spirit',name:'روح الرمال',hp:1.4,atk:1.3,spd:5,xp:32,gold:[60,130],col:0xc8a838,aggro:18}];
+const WEAPONS=[{name:'خنجر',atk:2,cost:0},{name:'سيف قصير',atk:5,cost:150},{name:'سيف دمشقي',atk:9,cost:400},{name:'سيف القائد',atk:14,cost:900},{name:'سيف النمر',atk:20,cost:1600},{name:'نصل التنين',atk:28,cost:3000},{name:'سيف الملوك',atk:38,cost:5500},{name:'النصل الأسطوري ✨',atk:55,cost:10000}];
+const ARMORS=[{name:'ثوب سفر',def:0,cost:0},{name:'درع جلدي',def:2,cost:120},{name:'درع سلسلة',def:4,cost:350},{name:'درع ملكي',def:7,cost:800},{name:'درع الفارس',def:11,cost:1500},{name:'صفائح التيتان',def:16,cost:2800},{name:'درع الأباطرة',def:23,cost:5000},{name:'الدرع الأسطوري ✨',def:32,cost:9000}];
 const SAVE_KEY='th3d_save_v1';
 // ---------- state ----------
 let P=null;
 function townSpawn(t){const ga=Math.atan2(-t.z,-t.x);return{x:t.x+Math.cos(ga)*18,z:t.z+Math.sin(ga)*18};}
-function newPlayer(name,cls){const s=townSpawn(TOWNS[0]);return{name,cls,lvl:1,xp:0,hp:50,maxhp:50,mp:30,maxmp:30,coins:100,potions:2,weapon:0,armor:0,inv:{},town:0,day:1,kills:0,x:s.x,z:s.z};}
+function newPlayer(name,cls){const s=townSpawn(TOWNS[0]);return{name,cls,lvl:1,xp:0,hp:50,maxhp:50,mp:30,maxmp:30,coins:500,potions:2,weapon:0,armor:0,inv:{},town:0,day:1,kills:0,x:s.x,z:s.z};}
 function xpNeed(){return 50+(P.lvl-1)*70;}
 function atkVal(){let a=8+(P.lvl-1)*3+WEAPONS[P.weapon].atk;if(P.cls==='warrior')a=Math.round(a*1.3);return a;}
 function defVal(){return ARMORS[P.armor].def+(buffs.def>0?8:0);}
@@ -206,7 +208,7 @@ function sellPrice(g){return Math.round(priceOf(g,P.town)*0.8*(P.cls==='trader'?
 // ---------- three setup: bright day desert ----------
 let scene,camera,renderer,player,playerG,clock;
 let camYaw=0,camDist=9,camH=5;
-const mobs=[];const clouds=[];const fxList=[];const chests=[];const pickups=[];
+const mobs=[];const clouds=[];const fxList=[];const chests=[];const pickups=[];const flames=[];
 const buffs={def:0,spd:0};
 const POND={x:-60,z:52};
 function terrainBase(x,z){return Math.sin(x*0.045)*2.2+Math.cos(z*0.05)*2.0+Math.sin((x+z)*0.02)*3.0+Math.cos((x-z)*0.033)*1.4;}
@@ -273,8 +275,8 @@ function initGL(){
    nutIM.setMatrixAt(pi*2+c,dummy.matrix);}});
  scene.add(trunkIM,frondIM,nutIM);
  // rocks (instanced) + canyon mesas (instanced)
- const rockIM=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0),new THREE.MeshLambertMaterial({color:0xb09a78,flatShading:true}),36);
- for(let i=0;i<36;i++){let x,z,tries=0;
+ const rockIM=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0),new THREE.MeshLambertMaterial({color:0xb09a78,flatShading:true}),64);
+ for(let i=0;i<64;i++){let x,z,tries=0;
   do{x=(Math.random()-0.5)*400;z=(Math.random()-0.5)*400;tries++;}while((nearTown(x,z,15)||x>170)&&tries<30);
   dummy.position.set(x,terrainH(x,z)+0.3,z);dummy.rotation.set(Math.random(),Math.random(),Math.random());
   dummy.scale.setScalar(0.4+Math.random()*1.4);dummy.updateMatrix();rockIM.setMatrixAt(i,dummy.matrix);}
@@ -285,8 +287,34 @@ function initGL(){
   dummy.position.set(x,terrainH(x,z)+5.5,z);dummy.rotation.set(0,Math.random()*3,0);
   dummy.scale.set(0.7+Math.random()*0.8,0.8+Math.random()*0.7,0.7+Math.random()*0.8);dummy.updateMatrix();mesaIM.setMatrixAt(i,dummy.matrix);}
  scene.add(mesaIM);
+ // bones
+ const boneIM=new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.09,0.7,2,5),new THREE.MeshLambertMaterial({color:0xe8e0cc,flatShading:true}),22);
+ for(let i=0;i<22;i++){let x,z,tries=0;
+  do{x=(Math.random()-0.5)*400;z=(Math.random()-0.5)*400;tries++;}while((nearTown(x,z,15)||x>165)&&tries<30);
+  dummy.position.set(x,terrainH(x,z)+0.1,z);dummy.rotation.set(Math.PI/2,0,Math.random()*3);
+  dummy.scale.setScalar(0.7+Math.random());dummy.updateMatrix();boneIM.setMatrixAt(i,dummy.matrix);}
+ scene.add(boneIM);
+ // dry bushes
+ const bushIM=new THREE.InstancedMesh(new THREE.ConeGeometry(0.5,0.75,5),new THREE.MeshLambertMaterial({color:0x9a7a42,flatShading:true}),26);
+ for(let i=0;i<26;i++){let x,z,tries=0;
+  do{x=(Math.random()-0.5)*400;z=(Math.random()-0.5)*400;tries++;}while((nearTown(x,z,15)||x>165)&&tries<30);
+  dummy.position.set(x,terrainH(x,z)+0.3,z);dummy.rotation.set(0,Math.random()*3,0);
+  dummy.scale.setScalar(0.7+Math.random()*0.7);dummy.updateMatrix();bushIM.setMatrixAt(i,dummy.matrix);}
+ scene.add(bushIM);
+ // ruined pillars in small clusters
+ const pilIM=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.34,0.42,2.4,7),new THREE.MeshLambertMaterial({color:0xcfc0a0,flatShading:true}),16);
+ let pilI=0;
+ for(let c=0;c<4;c++){let x,z,tries=0;
+  do{x=(Math.random()-0.5)*380;z=(Math.random()-0.5)*380;tries++;}while((nearTown(x,z,20)||x>155)&&tries<30);
+  for(let k=0;k<4;k++){const a=k/4*6.283+Math.random();
+   const pxx=x+Math.cos(a)*(2+Math.random()*2),pzz=z+Math.sin(a)*(2+Math.random()*2);
+   dummy.position.set(pxx,terrainH(pxx,pzz)+0.9,pzz);
+   dummy.rotation.set((Math.random()-0.5)*0.25,Math.random()*3,(Math.random()-0.5)*0.25);
+   dummy.scale.set(1,0.35+Math.random()*0.75,1);dummy.updateMatrix();pilIM.setMatrixAt(pilI++,dummy.matrix);}}
+ scene.add(pilIM);
  TOWNS.forEach(buildTown);
- spawnMobs();
+ const camps=buildCamps();
+ spawnMobs(camps);
  spawnChests();
  clock=new THREE.Clock();
  animate();
@@ -317,21 +345,27 @@ function buildPlayer(cls){
  const robeM=new THREE.MeshLambertMaterial({color:col,flatShading:true});
  const skinM=new THREE.MeshLambertMaterial({color:0xd9a980,flatShading:true});
  const metalM=new THREE.MeshLambertMaterial({color:0xc8ccd4});
- const robe=new THREE.Mesh(new THREE.ConeGeometry(0.55,1.6,7),robeM);robe.position.y=0.8;
- const head=new THREE.Mesh(new THREE.SphereGeometry(0.32,8,7),skinM);head.position.y=1.85;
- const turban=new THREE.Mesh(new THREE.SphereGeometry(0.37,8,6,0,6.283,0,1.9),robeM);turban.position.y=1.97;
- const armL=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.09,0.8,5),robeM);armL.position.set(-0.55,1.2,0);armL.rotation.z=0.4;
- const armR=armL.clone();armR.position.x=0.55;armR.rotation.z=-0.4;
- const padL=new THREE.Mesh(new THREE.SphereGeometry(0.17,6,5),metalM);padL.position.set(-0.5,1.55,0);
- const padR=padL.clone();padR.position.x=0.5;
- const cape=new THREE.Mesh(new THREE.BoxGeometry(0.7,1.3,0.06),new THREE.MeshLambertMaterial({color:0x8a2a2a,flatShading:true}));
- cape.position.set(0,1.1,-0.42);cape.rotation.x=0.15;
+ const darkM=new THREE.MeshLambertMaterial({color:0x4a3520,flatShading:true});
+ const legL=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.09,0.62,5),darkM);legL.position.set(-0.17,0.31,0);
+ const legR=legL.clone();legR.position.x=0.17;
+ const skirt=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.56,0.75,7),robeM);skirt.position.y=0.95;
+ const torso=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.36,0.6,7),robeM);torso.position.y=1.6;
+ const belt=new THREE.Mesh(new THREE.CylinderGeometry(0.38,0.4,0.12,7),darkM);belt.position.y=1.32;
+ const buckle=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.1,0.05),new THREE.MeshLambertMaterial({color:0xd9a441}));buckle.position.set(0,1.32,0.38);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(0.32,8,7),skinM);head.position.y=2.12;
+ const turban=new THREE.Mesh(new THREE.SphereGeometry(0.37,8,6,0,6.283,0,1.9),robeM);turban.position.y=2.24;
+ const armL=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.09,0.72,5),robeM);armL.position.set(-0.48,1.62,0);armL.rotation.z=0.35;
+ const armR=armL.clone();armR.position.x=0.48;armR.rotation.z=-0.35;
+ const padL=new THREE.Mesh(new THREE.SphereGeometry(0.17,6,5),metalM);padL.position.set(-0.44,1.9,0);
+ const padR=padL.clone();padR.position.x=0.44;
+ const cape=new THREE.Mesh(new THREE.BoxGeometry(0.66,1.15,0.06),new THREE.MeshLambertMaterial({color:0x8a2a2a,flatShading:true}));
+ cape.position.set(0,1.55,-0.4);cape.rotation.x=0.15;
  const sword=new THREE.Group();
  const blade=new THREE.Mesh(new THREE.BoxGeometry(0.09,1.15,0.05),metalM);blade.position.y=0.55;
  const guard=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.07,0.1),new THREE.MeshLambertMaterial({color:0xb8912a}));guard.position.y=0.05;
- sword.add(blade,guard);sword.position.set(0.72,1.0,0);sword.rotation.z=-0.5;
- g.add(robe,head,turban,armL,armR,padL,padR,cape,sword);
- g.userData={armL,armR,sword,robe,cape};
+ sword.add(blade,guard);sword.position.set(0.66,1.15,0);sword.rotation.z=-0.5;
+ g.add(legL,legR,skirt,torso,belt,buckle,head,turban,armL,armR,padL,padR,cape,sword);
+ g.userData={armL,armR,legL,legR,sword,robe:torso,cape};
  scene.add(g);return g;
 }
 function buildMobMesh(t){
@@ -373,21 +407,24 @@ function buildMobMesh(t){
  }
  scene.add(g);return g;
 }
-function spawnMobs(){
- for(let p=0;p<5;p++){
-  let cx,cz,tries=0;
-  do{cx=(Math.random()-0.5)*370;cz=(Math.random()-0.5)*380;tries++;}while((nearTown(cx,cz,28)||cx>150)&&tries<40);
-  const zone=Math.min(5,Math.max(0,Math.floor((cx+170)/68)));
-  const t=MOB_TYPES[Math.random()<(zone<2?0.55:0.3)?0:(Math.random()<0.7?1:2)];
+function spawnMobs(camps){
+ camps.forEach((c,pi)=>{const zone=Math.min(5,Math.max(0,Math.floor((c.x+170)/68)));
   const n=4+Math.floor(Math.random()*3);
-  for(let i=0;i<n;i++)spawnMobAt(t,cx+(Math.random()-0.5)*11,cz+(Math.random()-0.5)*11,zone,p,0.4+i*0.35);
- }
- for(let i=0;i<6;i++){
-  let x,z,tries=0;
-  do{x=(Math.random()-0.5)*380;z=(Math.random()-0.5)*380;tries++;}while((nearTown(x,z,24)||x>155)&&tries<30);
+  for(let i=0;i<n;i++)spawnMobAt(MOB_TYPES[1],c.x+(Math.random()-0.5)*9,c.z+(Math.random()-0.5)*9,zone,pi,0.4+i*0.35);});
+ const t0=TOWNS[0];let a0=Math.random()*6.283,sx,sz,tr2=0;
+ do{sx=t0.x+Math.cos(a0)*50;sz=t0.z+Math.sin(a0)*50;a0+=0.7;tr2++;}
+ while((nearTown(sx,sz,24)||sx>140||Math.hypot(sx-POND.x,sz-POND.z)<16)&&tr2<10);
+ for(let i=0;i<4;i++)spawnMobAt(MOB_TYPES[0],sx+(Math.random()-0.5)*10,sz+(Math.random()-0.5)*10,0,3,0.4+i*0.35);
+ let cx,cz,tries=0;
+ do{cx=(Math.random()-0.5)*370;cz=(Math.random()-0.5)*380;tries++;}while((nearTown(cx,cz,28)||cx>150)&&tries<40);
+ const wz=Math.min(5,Math.max(0,Math.floor((cx+170)/68)));
+ const wt=MOB_TYPES[Math.random()<0.6?2:0];
+ for(let i=0;i<5;i++)spawnMobAt(wt,cx+(Math.random()-0.5)*11,cz+(Math.random()-0.5)*11,wz,4,0.4+i*0.35);
+ for(let i=0;i<8;i++){
+  let x,z,tr3=0;
+  do{x=(Math.random()-0.5)*380;z=(Math.random()-0.5)*380;tr3++;}while((nearTown(x,z,24)||x>155)&&tr3<30);
   const zone=Math.min(5,Math.max(0,Math.floor((x+170)/68)));
-  const t=MOB_TYPES[Math.floor(Math.random()*3)];
-  spawnMobAt(t,x,z,zone,-1,1+i*0.4);
+  spawnMobAt(MOB_TYPES[Math.floor(Math.random()*3)],x,z,zone,-1,1+i*0.4);
  }
 }
 function spawnMobAt(t,x,z,zone,pack,delay){
@@ -399,6 +436,25 @@ function spawnMobAt(t,x,z,zone,pack,delay){
  if(delay>0)setTimeout(()=>{if(m.dead>0){m.dead=0;m.mesh.visible=true;}},delay*1000);
  mobs.push(m);
 }
+function buildCamps(){
+ const camps=[];
+ for(let i=0;i<3;i++){let x,z,tries=0;
+  do{x=(Math.random()-0.5)*340;z=(Math.random()-0.5)*360;tries++;}while((nearTown(x,z,30)||x>140)&&tries<40);
+  const y=terrainH(x,z);
+  const tent=new THREE.Mesh(new THREE.ConeGeometry(1.3,1.5,6),new THREE.MeshLambertMaterial({color:0x7a4a3a,flatShading:true}));
+  tent.position.set(x,y+0.75,z);scene.add(tent);
+  const log2=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.16,0.16),new THREE.MeshLambertMaterial({color:0x5a3a20}));
+  log2.position.set(x+1.6,y+0.1,z+0.6);log2.rotation.y=0.6;scene.add(log2);
+  const flame=new THREE.Mesh(new THREE.ConeGeometry(0.22,0.5,5),new THREE.MeshBasicMaterial({color:0xff8830}));
+  flame.position.set(x+1.6,y+0.42,z+0.6);scene.add(flame);flames.push(flame);
+  for(let tt=0;tt<2;tt++){const a=tt*2.4+0.7;
+   const tx=x+Math.cos(a)*2.2,tz=z+Math.sin(a)*2.2;
+   const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,1.4,4),new THREE.MeshLambertMaterial({color:0x5a3a20}));
+   pole.position.set(tx,terrainH(tx,tz)+0.7,tz);scene.add(pole);
+   const fl=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.3,5),new THREE.MeshBasicMaterial({color:0xffa040}));
+   fl.position.set(tx,pole.position.y+0.8,tz);scene.add(fl);flames.push(fl);}
+  camps.push({x,z});}
+ return camps;}
 // ---------- treasure chests + loot ----------
 function makeChestMesh(){
  const g=new THREE.Group();
@@ -408,19 +464,26 @@ function makeChestMesh(){
  const lid=new THREE.Mesh(new THREE.BoxGeometry(0.94,0.24,0.64),goldM);lid.position.set(0,0.62,-0.1);
  const lock=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.2,0.08),goldM);lock.position.set(0,0.5,0.32);
  const band=new THREE.Mesh(new THREE.BoxGeometry(0.96,0.1,0.66),goldM);band.position.y=0.3;
- g.add(base,lid,lock,band);g.userData.lid=lid;
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.34,7,6,1,true),new THREE.MeshBasicMaterial({color:0xffe080,transparent:true,opacity:0.28,side:THREE.DoubleSide,depthWrite:false}));
+ beam.position.y=3.8;
+ g.add(base,lid,lock,band,beam);g.userData={lid,beam};
  scene.add(g);return g;
 }
 function randChestSpot(){let x,z,tries=0;
  do{x=(Math.random()-0.5)*360;z=(Math.random()-0.5)*380;tries++;}
  while((nearTown(x,z,20)||x>150||Math.hypot(x-POND.x,z-POND.z)<14)&&tries<40);
  return{x,z};}
-function spawnChests(){for(let i=0;i<14;i++){const s=randChestSpot();
- const c={mesh:makeChestMesh(),opened:0};c.mesh.position.set(s.x,terrainH(s.x,s.z),s.z);
- c.mesh.rotation.y=Math.random()*6.28;chests.push(c);}}
+function spawnChests(){const t0=TOWNS[0];
+ for(let i=0;i<18;i++){let s;
+  if(i<2){let a=Math.random()*6.283,tr2=0;
+   do{s={x:t0.x+Math.cos(a)*(26+Math.random()*16),z:t0.z+Math.sin(a)*(26+Math.random()*16)};a+=0.8;tr2++;}
+   while((Math.hypot(s.x-POND.x,s.z-POND.z)<14||s.x>150)&&tr2<10);}
+  else s=randChestSpot();
+  const c={mesh:makeChestMesh(),opened:0};c.mesh.position.set(s.x,terrainH(s.x,s.z),s.z);
+  c.mesh.rotation.y=Math.random()*6.28;chests.push(c);}}
 function openChest(c){
- c.opened=90;c.mesh.userData.lid.rotation.x=-1.1;
- const bonus=20+P.lvl*8+Math.floor(Math.random()*21);P.coins+=bonus;
+ c.opened=90;c.mesh.userData.lid.rotation.x=-1.1;c.mesh.userData.beam.visible=false;
+ const bonus=40+P.lvl*12+Math.floor(Math.random()*41);P.coins+=bonus;
  let extra='';if(Math.random()<0.35){P.potions++;extra=' + جرعة 🧪';}
  dmgNum(c.mesh.position.x,c.mesh.position.y+1.6,c.mesh.position.z,'+🪙'+bonus,'#e8c96a');
  fxGlow(c.mesh.position.x,c.mesh.position.y+0.8,c.mesh.position.z,0xe8c96a,0.8,1.2);
@@ -429,11 +492,11 @@ function openChest(c){
  save();renderHud();}
 function tickChests(dt){for(const c of chests){
  if(c.opened>0){c.opened-=dt;if(c.opened<=0){const s=randChestSpot();
-  c.mesh.position.set(s.x,terrainH(s.x,s.z),s.z);c.mesh.userData.lid.rotation.x=0;}}
+  c.mesh.position.set(s.x,terrainH(s.x,s.z),s.z);c.mesh.userData.lid.rotation.x=0;c.mesh.userData.beam.visible=true;}}
  else if(Math.hypot(c.mesh.position.x-player.position.x,c.mesh.position.z-player.position.z)<1.9)openChest(c);}}
 function dropLoot(x,y,z){
  const isPot=Math.random()<0.3;
- const amt=isPot?1:(5+P.lvl*3+Math.floor(Math.random()*10));
+ const amt=isPot?1:(12+P.lvl*5+Math.floor(Math.random()*21));
  const m=new THREE.Mesh(new THREE.IcosahedronGeometry(0.26,0),new THREE.MeshLambertMaterial({color:isPot?0xe05050:0xffd050,flatShading:true}));
  m.position.set(x,y+0.5,z);scene.add(m);
  pickups.push({mesh:m,t:25,isPot,amt,baseY:y+0.5});}
@@ -466,7 +529,7 @@ function dmgNum(x,y,z,txt,col){
  requestAnimationFrame(()=>{d.style.transform='translateY(-46px)';d.style.opacity='0';});
  setTimeout(()=>d.remove(),850);
 }
-function log(m,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=m;$('tlog').appendChild(d);while($('tlog').children.length>9)$('tlog').firstChild.remove();$('tlog').scrollTop=$('tlog').scrollHeight;}
+function log(m,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=m;$('tlog').appendChild(d);while($('tlog').children.length>9)$('tlog').firstChild.remove();$('tlog').scrollTop=$('tlog').scrollHeight;$('chatLast').textContent=d.textContent.slice(0,40);}
 function aggroPack(m){for(const o of mobs){if(o===m||o.dead>0)continue;
  if(o.pack>=0&&o.pack===m.pack&&o.mesh.position.distanceTo(m.mesh.position)<14)o.state='chase';}}
 function hitMob(m,mult,skillTxt){
@@ -696,7 +759,7 @@ function sellGood(id){const g=GOODS.find(x=>x.id===id);
  P.inv[id]--;if(!P.inv[id])delete P.inv[id];
  const p=sellPrice(g);P.coins+=p;save();renderTown();toast('بِعت '+g.name+' بـ🪙'+p);}
 // ---------- chat ----------
-$('chatTgl').addEventListener('click',()=>{const c=$('chat');c.classList.toggle('mini');$('chatTgl').textContent=c.classList.contains('mini')?'▲':'▼';});
+$('chatHead').addEventListener('click',()=>{const c=$('chat');c.classList.toggle('mini');$('chatTgl').textContent=c.classList.contains('mini')?'▲':'▼';});
 function sendChat(){const v=$('chatIn').value.trim();if(!v)return;$('chatIn').value='';
  log('<b>'+esc(P.name)+':</b> '+esc(v),'sys');}
 $('chatSend').addEventListener('click',sendChat);
@@ -743,6 +806,7 @@ function animate(){
  const dt=Math.min(0.05,clock.getDelta());
  fxTick(dt);
  for(const c of clouds){c.position.x+=dt*1.1;if(c.position.x>260)c.position.x=-260;}
+ for(const f of flames)f.scale.y=0.75+Math.random()*0.5;
  if(atkCd>0)atkCd-=dt;
  if(potCd>0)potCd-=dt;
  for(let i=0;i<6;i++)if(skCd[i]>0)skCd[i]-=dt;
@@ -764,6 +828,8 @@ function animate(){
    player.rotation.y=ang;bob+=dt*10;
    playerG.userData.armL.rotation.x=Math.sin(bob)*0.6;
    playerG.userData.armR.rotation.x=-Math.sin(bob)*0.6;
+   playerG.userData.legL.rotation.x=-Math.sin(bob)*0.7;
+   playerG.userData.legR.rotation.x=Math.sin(bob)*0.7;
    playerG.userData.cape.rotation.x=0.15+Math.sin(bob*0.5)*0.12;
   }
   player.position.y=terrainH(player.position.x,player.position.z);
